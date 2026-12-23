@@ -2,7 +2,7 @@
 
 Fecha de la búsqueda: diciembre de 2026. Fuentes: arXiv, OpenAlex y búsqueda web general.
 
-**Resultado:** no he encontrado ningún trabajo con la ley de las rondas, su optimalidad ni la constante `√(k/(2 ln k))`.
+**Resultado:** no he encontrado ningún trabajo con la ley de las rondas, su optimalidad, la constante `√(k/(2 ln k))` ni su versión con ruido.
 **Alcance:** no haber encontrado un precedente no demuestra que no exista. Faltan MathSciNet y zbMATH, que requieren acceso.
 
 ## Trabajos más cercanos
@@ -16,13 +16,15 @@ Fecha de la búsqueda: diciembre de 2026. Fuentes: arXiv, OpenAlex y búsqueda w
 | Li, Liu, Zhang 2025 ([2504.15547](https://arxiv.org/abs/2504.15547)) | Sondeo con funciones subaditivas | Elementos independientes | Resumen |
 | Gupta, Moseley, Zhou 2026 ([2606.09729](https://arxiv.org/abs/2606.09729)) | Sondeo bayesiano en grafos | Correlación dada por un grafo | Resumen |
 | Ghuge, Gupta, Nagarajan 2021 ([2106.16115](https://arxiv.org/abs/2106.16115)) | Rondas frente a calidad en cobertura submodular | Otro objetivo | Resumen |
+| Arias-Castro, Candès, Davenport 2013 ([1111.4646](https://arxiv.org/abs/1111.4646)) | Con ruido, medir de forma adaptativa apenas mejora la estimación de señales dispersas | Criterio minimax y error cuadrático, probado con contrastes; aquí es optimización bayesiana, con constante exacta | Resumen, introducción y teoremas 1 y 2 |
+| Wang, Powell 2016 ([1606.04624](https://arxiv.org/abs/1606.04624)) | Ve la selección del mejor con prior gaussiano como maximización adaptativa | Analiza la política *knowledge gradient* bajo submodularidad, que puede fallar; aquí no se supone | Pasajes sobre submodularidad |
 
 De las demás referencias del artículo solo he comprobado los datos bibliográficos (Wasilkowski y Woźniakowski 1984, Kadane y otros 1988, Krause y Guestrin 2007, Esfandiari y otros, Desautels y otros, Li y Scarlett, Ginsbourger y otros, Wilson y otros, Vershynin). **Hay que leerlas antes de enviar**, sobre todo las dos primeras: son la raíz clásica del argumento y donde sería más probable un precedente.
 
 ## Qué es conocido y qué es nuevo
 
 - **Conocido:** que la covarianza a posteriori de un proceso gaussiano no depende de los valores observados, y que por eso adaptarse no ayuda en problemas lineales. También es habitual elegir lotes con muestras a posteriori.
-- **No encontrado en la búsqueda:** la identidad exacta para el valor de la política compilada, la ley `r/R` y su optimalidad, el lema de separación secuencial con su constante y el orden exacto de la brecha total.
+- **No encontrado en la búsqueda:** la identidad exacta para el valor de la política compilada, la ley `r/R` y su optimalidad, el lema de separación secuencial con su constante, el orden exacto de la brecha total y el descuento `κ = k/(1+τ²)` por ruido.
 
 ## Relación con tus otros repositorios
 

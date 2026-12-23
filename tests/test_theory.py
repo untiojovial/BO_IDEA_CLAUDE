@@ -103,3 +103,58 @@ def test_sign_tree_gap_has_no_logarithm():
             i += w
         tree = best.max(1).mean() / np.sqrt(k)
         assert max(trunk, tree) < 1.6
+
+
+def signal_parts(signal, noise):
+    """Signal parts of the normalised innovations of observations with given signal and noise coefficients."""
+    Q = []
+    for v in np.hstack([signal, noise]):
+        w = v.copy()
+        for _ in range(2):
+            for q in Q:
+                w = w - (w @ q) * q
+        s = np.linalg.norm(w)
+        Q.append(w / s if s > 1e-10 else 0 * w)
+    return np.array(Q)[:, :signal.shape[1]]
+
+
+def test_noisy_innovations_carry_little_signal():
+    """The three deterministic inequalities in the proof of the noisy total gap, on random designs."""
+    rng = np.random.default_rng(0)
+    for _ in range(800):
+        d, n, k = int(rng.integers(1, 6)), int(rng.integers(2, 7)), int(rng.integers(2, 12))
+        tau = 10 ** rng.uniform(-2, 2)
+        F = rng.standard_normal((n, d)) * 10 ** rng.uniform(-2, 0.5, (n, 1))
+        F += rng.standard_normal(d) * 10 ** rng.uniform(-2, 3)            # a large common component
+        s2 = (F ** 2).sum(1).max()
+        idx = rng.integers(0, n, k)
+        U = signal_parts(F[idx], tau * np.eye(k))
+        assert (U ** 2).sum(1).max() <= s2 / (s2 + tau ** 2) * (1 + 1e-9)
+        g = F - F[0]
+        D2 = (g ** 2).sum(1).max()
+        noise = tau * np.eye(2 * k)
+        U = signal_parts(np.vstack([F[0], F[idx]]), np.vstack([noise.mean(0), noise[:k]]))
+        B, s, _ = np.linalg.svd(g.T, full_matrices=False)
+        on_g = U @ B[:, s > 1e-9 * s[0]]
+        assert (on_g[1:] ** 2).sum(1).max() <= 8 * D2 / (8 * D2 + tau ** 2) * (1 + 1e-6)
+        first = np.abs(g @ F[0]) / np.sqrt(F[0] @ F[0] + tau ** 2 / k)
+        assert np.all(np.abs(g @ U[0]) <= np.sqrt(2) * first + 1e-6 * np.sqrt(D2))
+
+
+def test_energy_lemma_with_adaptive_policies():
+    from roundlaw.engine import values
+    rng = np.random.default_rng(1)
+    for seed in range(12):
+        n, k, tau = int(rng.integers(3, 30)), int(rng.integers(2, 14)), 10 ** rng.uniform(-1, 1)
+        F = rng.standard_normal((n, int(rng.integers(1, n + 1))))
+        F /= np.linalg.norm(F, axis=1).max()
+        for rule in ('ei', 'ucb'):
+            _, v = values(F @ F.T, k, rule, 2000, seed, None, tau)
+            assert v.mean() <= np.sqrt(k / (1 + tau ** 2)) + 4 * v.std() / np.sqrt(2000)
+
+
+def test_energy_lemma_is_attained_by_the_sphere():
+    from roundlaw.theory import chi_mean
+    for tau in (0.0, 1.0, 10.0):
+        m = 4000                                                          # coordinates seen once, then the best direction
+        assert 0.999 < chi_mean(m) / np.sqrt(1 + tau ** 2) / np.sqrt(m / (1 + tau ** 2)) <= 1

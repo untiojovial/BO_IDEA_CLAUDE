@@ -35,7 +35,7 @@
 \maketitle
 
 \begin{abstract}
-Evaluating points in parallel saves time but gives up the chance to react to what has been seen. We determine the largest possible loss when the unknown function has a Gaussian process prior with constant mean and known covariance. Let $V_R(k)$ be the best expected value of a recommendation made after $k$ evaluations organised in $R$ rounds. We prove that $V_R(k)/R$ is non-increasing in $R$ for every such prior and every noise level, so cutting $R$ rounds to $r$ keeps at least the fraction $r/R$ of the value. The factor $r/R$ cannot be improved. The proof is constructive. Any policy, optimal or not, can be run with $R-r$ of its rounds replaced by samples from its own posterior, and the value of the resulting $r$-round policy is exactly the sum of the contributions of the rounds that remain real. For noise-free evaluations we also find the exact leading order of the total gain from adaptivity: the largest ratio between fully adaptive and one-round values is $(1+o(1))\sqrt{k/(2\ln k)}$. This gives explicit bounds of the kind asked for by Jiang, Chai, Gonz\'alez and Garnett (2020). Both laws need the hypotheses. With a non-constant mean, or with one unknown hyperparameter, a second round can be worth arbitrarily more than the first at a fixed budget. On ordinary kernels the loss is far smaller than the worst case. The probabilistic core of the first law, that is, the identity given independent innovations, is verified in Lean~4.
+Evaluating points in parallel saves time but gives up the chance to react to what has been seen. We determine the largest possible loss when the unknown function has a Gaussian process prior with constant mean and known covariance. Let $V_R(k)$ be the best expected value of a recommendation made after $k$ evaluations organised in $R$ rounds. We prove that $V_R(k)/R$ is non-increasing in $R$ for every such prior and every noise level, so cutting $R$ rounds to $r$ keeps at least the fraction $r/R$ of the value. The factor $r/R$ cannot be improved. The proof is constructive. Any policy, optimal or not, can be run with $R-r$ of its rounds replaced by samples from its own posterior, and the value of the resulting $r$-round policy is exactly the sum of the contributions of the rounds that remain real. We also find the exact leading order of the total gain from adaptivity: for noise-free evaluations the largest ratio between fully adaptive and one-round values is $(1+o(1))\sqrt{k/(2\ln k)}$. If evaluations have noise of variance $\tau^2$ and the prior variances are at most one, the same formula holds with $k$ replaced by $\kappa=k/(1+\tau^2)$, and the ratio is bounded when $\kappa$ is. This gives explicit bounds of the kind asked for by Jiang, Chai, Gonz\'alez and Garnett (2020). The laws need the hypotheses. With a non-constant mean, or with one unknown hyperparameter, a second round can be worth arbitrarily more than the first at a fixed budget. On ordinary kernels the loss is far smaller than the worst case. The probabilistic core of the first law, that is, the identity given independent innovations, is verified in Lean~4.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Bayesian optimization, adaptivity gap, batch evaluation, Gaussian processes, sequential design, value of information.
@@ -58,15 +58,16 @@ Let $f$ be a Gaussian process with constant mean, which we take to be zero, and 
 \item \emph{Round law} (Theorem~\ref{thm:law}). $V_r(k)\ge\frac rR\,V_R(k)$ for all $r\le R$, for every covariance, every noise level and every set of payoffs that are jointly Gaussian with the observations. Equivalently, the value per round $V_R(k)/R$ never increases with $R$. More is true. Every policy has a compiled version in which only the rounds in a chosen set $A$ are real, and its value is exactly the sum of the contributions of the rounds in $A$.
 \item \emph{Sharpness} (Theorem~\ref{thm:sharp}). For all $r\le R$, the supremum of $V_R(k)/V_r(k)$ over priors tends to $R/r$ as $k\to\infty$.
 \item \emph{Total gap} (Theorem~\ref{thm:gap}). For noise-free evaluations the supremum of $V_k(k)/V_1(k)$ over priors is $(1+o(1))\,\sst(k)$. If the recommendation must be an evaluated point, the same is true, and two rounds already attain it.
+\item \emph{Noise} (Theorem~\ref{thm:noise}). If every evaluation has noise of variance $\tau^2$ and the prior variances are at most $1$, the supremum of $V_k(k)/V_1(k)$ is $(1+o(1))\,\sst(\kappa)$ with $\kappa=k/(1+\tau^2)$, and it is at most a universal constant times $\sqrt{1+\kappa}$ for all $k$ and $\tau$. So noise acts as a discount on the budget, and adaptivity is worth at most a constant factor when $\kappa$ is bounded.
 \item \emph{Rounds and budget together} (Corollary~\ref{cor:phase}). Uniformly in $R\le k$, the supremum of $V_R(k)/V_1(k)$ is at most $(1+o(1))\min\{R,\sst(k)\}$ and at least $(1-o(1))$ times half the harmonic mean of $R$ and $\sst(k)$. The two bounds agree to leading order when $R\ll\sst(k)$ and when $R\gg\sst(k)$, and differ by a factor of at most $2$ in between.
-\item \emph{Boundaries} (Section~\ref{sec:limits}). When the observations are not the payoffs themselves the gap is of order $\sqrt k$, so the logarithm in $\sst(k)$ is what direct observation of the payoff buys. With a non-constant prior mean, or with one unknown hyperparameter, no bound exists even for a fixed budget of three or four evaluations.
+\item \emph{Boundaries} (Section~\ref{sec:limits}). When the observations are not the payoffs themselves, or when the noise level varies from point to point, the gap can be of order $\sqrt k$, so the logarithm in $\sst(k)$ is what equally precise observation of all payoffs buys. With a non-constant prior mean, or with one unknown hyperparameter, no bound exists even for a fixed budget of three or four evaluations.
 \end{enumerate}
 
 \paragraph{Why Gaussian priors are special.}
 In general, adaptivity can be worth a great deal because early observations may say \emph{where} the information is. The active-search example of \citet{jiang2018} hides a map to a treasure in a binary tree. Under a Gaussian prior with known covariance there are no such maps. The posterior covariance does not depend on the observed values, so observations move the posterior mean but never reveal that one region is more informative than another. This fact is classical, and it is the reason why adaption does not help for linear problems under Gaussian measures \citep{ww84,kadane}. Optimization is not a linear problem and adaptivity does help. The round law measures by how much.
 
 \paragraph{Related work.}
-Adaptivity gaps have been studied mostly for \emph{stochastic probing}, where independent elements are revealed one at a time and the reward is a set function of the active ones: the gap is constant for submodular functions, and results for XOS and subadditive functions are given by \citet{gns} and \citet{li2025}. \citet{ghuge} give trade-offs between rounds and quality for stochastic submodular cover, \citet{esfandiari} for adaptive submodular maximization, and \citet{bpg} study a probing problem with correlations given by a graph. In our problem the reward is a maximum of correlated Gaussian variables, evaluations of different points inform about each other, and the gap grows with the budget. For Gaussian processes, \citet{krause} bound the gap for \emph{learning} the process under information criteria, and \citet{jiang2018} give a lower bound for active search. Another line bounds the regret of particular batch rules: \citet{desautels} show that hallucinating observations preserves the regret rate of GP-UCB up to constants, and \citet{li} obtain near-optimal regret with few batches. Those results hold for regular kernels and long horizons. Ours compare optimal values, for every covariance and every $k$. In linear bandits, \citet{maiti} construct action sets with a polynomial gap for a minimax, fixed-confidence criterion. Sampling fantasies to choose a batch is common practice \citep{ginsbourger,wilson}. Theorem~\ref{thm:law} shows what it guarantees. Searches of arXiv, OpenAlex and the web in December 2026 did not turn up any of Theorems~\ref{thm:law}--\ref{thm:gap}.
+Adaptivity gaps have been studied mostly for \emph{stochastic probing}, where independent elements are revealed one at a time and the reward is a set function of the active ones: the gap is constant for submodular functions, and results for XOS and subadditive functions are given by \citet{gns} and \citet{li2025}. \citet{ghuge} give trade-offs between rounds and quality for stochastic submodular cover, \citet{esfandiari} for adaptive submodular maximization, and \citet{bpg} study a probing problem with correlations given by a graph. In our problem the reward is a maximum of correlated Gaussian variables, evaluations of different points inform about each other, and the gap grows with the budget. For Gaussian processes, \citet{krause} bound the gap for \emph{learning} the process under information criteria, and \citet{jiang2018} give a lower bound for active search. Another line bounds the regret of particular batch rules: \citet{desautels} show that hallucinating observations preserves the regret rate of GP-UCB up to constants, and \citet{li} obtain near-optimal regret with few batches. Those results hold for regular kernels and long horizons. Ours compare optimal values, for every covariance and every $k$. \citet{wang} cast ranking and selection with a Gaussian prior as adaptive maximization, and point out that adaptive submodularity, which would give constant-factor guarantees, can fail. In linear bandits, \citet{maiti} construct action sets with a polynomial gap for a minimax, fixed-confidence criterion. For sparse signals observed in noise, \citet{acd} show by a testing argument that adaptive linear measurements improve the minimax estimation error by little. Theorem~\ref{thm:noise} is a Bayesian statement of the same spirit for optimization, with a different proof. Sampling fantasies to choose a batch is common practice \citep{ginsbourger,wilson}. Theorem~\ref{thm:law} shows what it guarantees. Searches of arXiv, OpenAlex and the web in December 2026 did not turn up any of Theorems~\ref{thm:law}, \ref{thm:sharp}, \ref{thm:gap} and~\ref{thm:noise}.
 
 \section{Model}\label{sec:model}
 
@@ -205,13 +206,13 @@ For $A_R$ use the prior with $R-1$ levels and $m=\lfloor(k-1)/(R-1)\rfloor$. Lea
 Theorem~\ref{thm:law} allows a gap of order $k$ for fully sequential policies. For noise-free optimization the true maximum is much smaller, because a single batch can already look at $k$ values of $f$. We need a lower bound on what it finds. Sudakov's inequality \citep[see][]{vershynin} gives $\eps\sqrt{\ln n}$, up to a factor $1+o(1)$, for $n$ points at mutual distance $\eps$. If each point is at distance $\eps$ from the \emph{span} of its predecessors, the constant improves by $\sqrt2$, and this is what makes the final result sharp.
 
 \begin{lemma}[Sequential separation]\label{lem:sep}
-Let $\xi_1,\dots,\xi_n$ be independent standard normal variables, $X_0=0$ and $X_j=w_j+\eps_j\xi_j$ with $w_j\in\spn\{\xi_1,\dots,\xi_{j-1}\}$, $\eps_j\ge\eps\ge0$ and $\E X_j^2\le D^2$. For $T>0$ let $q=\P(\xi_1>T)$, and let $\varphi$ be the standard normal density. Then
+Let $\xi_1,\dots,\xi_n$ be independent standard normal variables, $X_0=0$ and $X_j=w_j+\eps_j\xi_j$ with $w_j\in\spn\{\xi_1,\dots,\xi_{j-1}\}$, $\eps_j\ge\eps\ge0$ and $\E X_j^2\le D^2$. For $T>0$ let $q=\P(\xi_1>T)$, let $\varphi$ be the standard normal density, and let $I$ be the first $j\ge1$ with $\xi_j>T$, or $I=0$ if there is none. Then
 \[
-\E\max_{0\le j\le n}X_j\ \ge\ \eps\,T\bigl(1-(1-q)^n\bigr)-\frac{D\,\varphi(T)}{\sqrt{q(1-q)}} .
+\E\max_{0\le j\le n}X_j\ \ge\ \E X_I\ \ge\ \eps\,T\bigl(1-(1-q)^n\bigr)-\frac{D\,\varphi(T)}{\sqrt{q(1-q)}} .
 \]
 \end{lemma}
 \begin{proof}
-Let $I$ be the first $j$ with $\xi_j>T$, and $I=0$ if there is none. Then $\E\max_jX_j\ge\E X_I$. On $\{I=j\}$ we have $\eps_j\xi_j\ge\eps T$, which contributes at least $\eps T\,\P(I\ge1)$. Write $w_j=\sum_{i<j}c_{ji}\xi_i$. The event $\{I=j\}$ requires $\xi_i\le T$ for $i<j$ and $\xi_j>T$, so
+The first inequality is clear. On $\{I=j\}$ we have $\eps_j\xi_j\ge\eps T$, which contributes at least $\eps T\,\P(I\ge1)$. Write $w_j=\sum_{i<j}c_{ji}\xi_i$. The event $\{I=j\}$ requires $\xi_i\le T$ for $i<j$ and $\xi_j>T$, so
 \[
 \E[w_j\mathbf 1_{\{I=j\}}]=\P(I=j)\sum_{i<j}c_{ji}\,\E[\xi_i\mid\xi_i\le T]=-\P(I=j)\,\frac{\varphi(T)}{1-q}\sum_{i<j}c_{ji}.
 \]
@@ -258,10 +259,125 @@ For noise-free optimization, as $k\to\infty$ and uniformly in $1\le R\le k$,
 The upper bound combines Theorems~\ref{thm:law} and~\ref{thm:gap}. For the lower bound suppose first that $R\le k/\ln k$, and use nested spheres with $R$ levels and $m=\lfloor k/R\rfloor$, so $m\to\infty$ uniformly. The numerator is $(1-\delta-o(1))\sqrt k$. The denominator is at most $(1+o(1))\bigl(\sqrt{m/R}+\sqrt{2\ln k}\bigr)$, because the remaining term $\sqrt{2\ln(kR)/R}$ is negligible compared with $\sqrt{2\ln k}$ when $R\to\infty$, and with $\sqrt{m/R}$ when $R\le\sqrt k$. Dividing, and using $\sqrt{m/R}\le\sqrt k/R$, gives the claim. For larger $R$ use monotonicity in $R$ and the fact that $\sst(k)=o(k/\ln k)$.
 \end{proof}
 
+\section{Noise is a discount on the budget}\label{sec:noise}
+
+Consider now noisy optimization with the same noise level $\tau\ge0$ at every point, so that an evaluation of $x$ returns $f(x)+\tau\eta$. Scale $f$ so that all variances are at most $1$, and put
+\[
+\kappa=\frac{k}{1+\tau^2}.
+\]
+
+\begin{theorem}[Total gap with noise]\label{thm:noise}
+Let $\mathcal G(k,\tau)$ be the supremum of $V_k(k)/V_1(k)$ over non-constant centred Gaussian priors on finite sets with variances at most $1$, when the noise level is $\tau$.
+
+(a) For all $k\ge2$ and $\tau\ge0$, $\mathcal G(k,\tau)\le3+\sqrt{16\pi(4\kappa+6)}$.
+
+(b) $\mathcal G(k,\tau)=(1+o(1))\,\sst(\kappa)$ as $\kappa\to\infty$, uniformly in $\tau$.
+\end{theorem}
+
+As far as this ratio is concerned, $k$ noisy evaluations count as $\kappa$ exact ones. If $\kappa$ is bounded, the best single batch is within a constant factor of the best sequential policy, however large $k$ is. The proof replaces the pathwise Cauchy--Schwarz inequality of Theorem~\ref{thm:gap} by an inequality in the mean, which sees how much signal each innovation carries.
+
+\begin{lemma}[Energy]\label{lem:energy}
+Let a policy have an initial round $0$ followed by rounds $1,\dots,k$ of one evaluation each, with innovations $\zeta_1,\dots,\zeta_k$. Let $\mathcal H$ be a finite-dimensional space of centred Gaussian variables, and let $h(a)\in\mathcal H$ with $\norm{h(a)}_2\le\eps$ for every action $a$. For a fixed design let $u_t\in\mathcal H$ be the projection of the $t$th innovation onto $\mathcal H$, and suppose that $\norm{u_t}_2^2\le\rho$ for every design and every $t\ge1$. Then the total contribution of rounds $1,\dots,k$ to $\E h(a)$ satisfies
+\[
+\sum_{t=1}^k\E\ip{h(a)}{u_t}\zeta_t\ \le\ \eps\sqrt{k\rho}.
+\]
+\end{lemma}
+\begin{proof}
+Let $\cF_t$ be generated by $U$ and the innovations of rounds $0,\dots,t$. The design up to round $t$, and with it $u_t$, is $\cF_{t-1}$-measurable. Regard $h(a)$ as a random element of $\mathcal H$ through the random action $a$, and let $w_t=\E[\zeta_th(a)\mid\cF_{t-1}]\in\mathcal H$. Since $\E[\zeta_t\mid\cF_{t-1}]=0$ and $\E[\zeta_t^2\mid\cF_{t-1}]=1$, the elements $w_t\zeta_t$ are orthogonal in $L^2(\mathcal H)$, and $\E\ip{h(a)}{w_t\zeta_t}=\E\norm{w_t}^2=\E\norm{w_t\zeta_t}^2$. Therefore
+\[
+0\le\E\Bigl\|h(a)-\sum_tw_t\zeta_t\Bigr\|^2=\E\norm{h(a)}^2-\sum_t\E\norm{w_t}^2 ,
+\]
+so $\sum_t\E\norm{w_t}^2\le\eps^2$. Finally $\E\ip{h(a)}{u_t}\zeta_t=\E\ip{w_t}{u_t}\le\sqrt\rho\,\E\norm{w_t}$, and the Cauchy--Schwarz inequality gives the claim.
+\end{proof}
+
+If the $t$th evaluation returns $f(x)+\tau\eta$ with $\eta$ independent of $f$ and of the past, and $v$ is the variance of $f(x)$ given the earlier design, then $\ip h{u_t}$ is the conditional covariance of $h$ and $f(x)$ divided by $\sqrt{v+\tau^2}$. Hence
+\begin{equation}\label{eq:usignal}
+\norm{u_t}_2^2\le\frac v{v+\tau^2}\le\frac1{1+\tau^2}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:noise}(a)]
+Let $D>0$ be the maximum of $\norm{f(x)-f(y)}_2$, let $\kappa_D=kD^2/(D^2+\tau^2)$ and $B=V_1(k)$. Since $D\le2$, $\kappa_D\le4\kappa$. We prove $V_k(k)\le(3+\sqrt{16\pi(\kappa_D+6)})B$.
+
+Take two points at distance $D$, evaluate each of them $\lfloor k/2\rfloor\ge k/3$ times, and recommend the one with the larger average. This gives
+\begin{equation}\label{eq:two}
+B\ \ge\ \frac{D^2}{\sqrt{2\pi(D^2+6\tau^2/k)}} .
+\end{equation}
+
+Let $\pi$ be a policy with evaluations $Y_t=f(x_t)+\tau\eta_t$, $t\le k$, and final action $a$. Add further independent standard normal variables $\eta_{k+1},\dots,\eta_{2k}$, and let $\bar\eta$ be the average of all $2k$. Fix $x_0\in X$, put $g(x)=f(x)-f(x_0)$, and give the decision maker
+\[
+O=f(x_0)+\tau\bar\eta
+\]
+for free before the first evaluation. This does not change $\pi$ or its value $\E g(a)$.
+
+\emph{Contribution of $O$.} Let $P$ be the projection onto the average of $k$ evaluations of $x_0$. For every $x$,
+\[
+\frac{|\E g(x)f(x_0)|}{\sqrt{\E f(x_0)^2+\tau^2/(2k)}}\le\sqrt2\,\norm{Pg(x)}_2\le\sqrt2\,\sqrt{2\pi}\,B ,
+\]
+because $B\ge\E\max\{Pf(x),Pf(x_0)\}=\norm{Pg(x)}_2/\sqrt{2\pi}$. The left side is the coefficient of $g(x)$ on the normalised $O$, so $O$ contributes at most $2\sqrt\pi B\,\E|\zeta|=2\sqrt2B$, with $\zeta$ standard normal.
+
+\emph{Contribution of the evaluations.} Once $O$ is known, observing $Y_t$ is the same as observing
+\[
+Z_t=Y_t-O=g(x_t)+N_t,\qquad N_t=\tau(\eta_t-\bar\eta).
+\]
+The vector $(N_t)_{t\le k}$ is independent of $f$ and of $\bar\eta$. Fix a design and $t\le k$, and let $m=2k-t+1\ge k+1$. By symmetry the projection of $N_t$ onto $N_1,\dots,N_{t-1}$ is $-\frac1m\sum_{s<t}N_s$, and the residual has variance $\nu^2=\tau^2(1-\frac1m)\ge\tau^2/2$. Let $r$ be the residual of $Z_t$ after projection onto $O,Z_1,\dots,Z_{t-1}$. Split $r=r'+r''$ into its part in the span of $f$ and its part in the span of the noise. Then $\norm{r''}_2^2\ge\nu^2$. By the minimality of $r$,
+\[
+\norm{r'}_2^2+\norm{r''}_2^2\le\Bigl\|Z_t+\frac1m\sum_{s<t}Z_s\Bigr\|_2^2=\Bigl\|g(x_t)+\frac1m\sum_{s<t}g(x_s)\Bigr\|_2^2+\nu^2\le4D^2+\nu^2 .
+\]
+So $\norm{r'}_2^2\le4D^2$, and the projection $u_t$ of the innovation $r/\norm r_2$ onto the span of $f$ satisfies
+\[
+\norm{u_t}_2^2=\frac{\norm{r'}_2^2}{\norm{r'}_2^2+\norm{r''}_2^2}\le\frac{4D^2}{4D^2+\tau^2/2}\le\frac{8D^2}{D^2+\tau^2}.
+\]
+By Lemma~\ref{lem:energy} the evaluations contribute at most $D\sqrt{8\kappa_D}$. By \eqref{eq:two}, this is at most $B\sqrt{16\pi(\kappa_D+6)}$.
+\end{proof}
+
+The extra information $O$ is chosen with care. Revealing $f(x_0)$ itself would be too generous when all values share a large common component that $k$ noisy evaluations can hardly estimate, and an average of only $k$ noise variables would leave the last evaluation without noise.
+
+\begin{proof}[Proof of Theorem~\ref{thm:noise}(b), upper bound]
+Keep the notation $D,\kappa_D,B,g$, and let $L=\ln\kappa$. If $\kappa_D\le\kappa/L^2$, the bound in terms of $\kappa_D$ proved for part (a) gives $V_k(k)=O(\sqrt\kappa/L)B=o(\sst(\kappa))B$. So let $\kappa_D>\kappa/L^2$. Then $\tau^2/(kD^2)\le1/\kappa_D\to0$, and \eqref{eq:two} gives $D=O(B)$.
+
+Let $n=\lfloor\kappa/L^8\rfloor$. Choose $x_1,\dots,x_n$ greedily as in the proof of Theorem~\ref{thm:gap}, with distances $\eps_1\ge\dots\ge\eps_n\ge\eps:=\eps_{n+1}$, $G=\spn\{g(x_1),\dots,g(x_n)\}$ and $h(a)=g(a)-P_Gg(a)$. Reveal $f(x_0),g(x_1),\dots,g(x_n)$ for free. As before $\E P_Gg(a)\le D\sqrt n$. The innovations in $G$ contribute nothing to $\E h(a)$, the one from $f(x_0)$ at most $\eps$, and the $k$ evaluations at most $\eps\sqrt\kappa$ by Lemma~\ref{lem:energy} and \eqref{eq:usignal}. Hence
+\[
+V_k(k)\le D\sqrt n+\eps(1+\sqrt\kappa).
+\]
+The first term is $O(\sqrt\kappa/L^4)B$. If $\eps\le D/L$ the second is $O(\sqrt\kappa/L)B$. Both are $o(\sst(\kappa))B$. It remains to show that $B\ge(1-o(1))\eps\sqrt{2L}$ when $\eps>D/L$.
+
+Evaluate each of $x_0,\dots,x_n$ exactly $\lfloor k/(n+1)\rfloor$ times. The averages are $f(x_j)+\varsigma\eta_j$ with independent standard normal $\eta_j$ and
+\[
+\varsigma^2\le\frac{2(n+1)\tau^2}k\le\frac{2(n+1)D^2}{\kappa_D}\le\frac{4D^2}{L^6},\qquad\text{so}\quad\varsigma\le\frac{2D}{L^3}\le\frac{2\eps}{L^2}.
+\]
+Let $X_j=g(x_j)+\varsigma(\eta_j-\eta_0)$, the difference of two averages. The residual of $X_j$ given $X_1,\dots,X_{j-1}$ has standard deviation at least $\eps_j\ge\eps$, and $\norm{X_j}_2\le D+2\varsigma$. Recommend $x_I$, where $I$ is the index in Lemma~\ref{lem:sep} with $q=\ln n/n$. Since $\ln n\sim L$ and $D\le\eps L$, the lemma gives $\E X_I\ge(1-o(1))\eps\sqrt{2L}$. Therefore
+\[
+B\ge\E g(x_I)\ge\E X_I-\varsigma\,\E\max_{0\le j\le n}(\eta_j-\eta_0)\ge(1-o(1))\eps\sqrt{2L}-\varsigma\sqrt{2\ln(n+1)}=(1-o(1))\eps\sqrt{2L}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:noise}(b), lower bound]
+Use nested spheres with $m=\lceil\ln\kappa\rceil$ and $R=\lfloor k/m\rfloor$, but now give the coordinate points unit variance, $f(p,i)=(z_p)_i$. A noisy evaluation of $f(p,i)$ then gives $(z_p)_i$ the posterior mean $((z_p)_i+\tau\eta)/(1+\tau^2)$, of variance $1/(1+\tau^2)$. The policy of Lemma~\ref{lem:nested}, applied to these posterior means, gives
+\[
+V_k(k)\ge(1-\delta)\sqrt{\frac R{1+\tau^2}}\;\E\norm z=(1-\delta-o(1))\sqrt\kappa .
+\]
+
+It remains to prove that $V_1(k)\le(1+o(1))\sqrt{2\ln\kappa}$. Fix a batch $S$ of $k$ evaluations and $\delta\in(0,1)$, let $\lambda=(1+\delta)\sqrt{2\ln\kappa}$, and let $M'$ and $M''$ be the largest posterior means over the points $(p,i)$ and over $N^R$. Then $\E\max\{M',M''\}\le\lambda+\E(M'-\lambda)_++\E(M''-\lambda)_+$.
+
+\emph{Coordinate points.} These payoffs are orthonormal. Let $e_a$ be the variance of the posterior mean of the $a$th one. Summing over the innovations of $S$ and using \eqref{eq:usignal}, $\sum_ae_a\le k/(1+\tau^2)=\kappa$. For a centred Gaussian variable $\Xi$ of variance $e\le1$ and $\lambda\ge1$ we have $\E(\Xi-\lambda)_+\le e\,e^{-\lambda^2/2}$. So $\E(M'-\lambda)_+\le\kappa e^{-\lambda^2/2}\le\kappa^{-2\delta}\to0$.
+
+\emph{Points of $N^R$.} An evaluation of $u\in N^R$ returns a function of the $R$ independent observations $\ip{u_\ell}{z_{(u_1,\dots,u_{\ell-1})}}+\tau\eta_\ell$, $\ell\le R$. Reveal these instead. By Jensen's inequality this can only increase $\E(M''-\lambda)_+$. For a word $p$ let $n_p$ be the number of evaluations whose word extends $p$, where the word of $u$ is $(u_1,\dots,u_{R-1})$ and $p$ extends itself. Let $e_p=n_p/(1+\tau^2)$. Then $e_p$ does not increase along a path, and its sum over the words of one length is at most $\kappa$. There are at most $n_p$ observations of $z_p$, so its posterior mean $\hat z_p$ satisfies
+\[
+\E\ip w{\hat z_p}^2\le\frac{n_p}{n_p+\tau^2}\le\min\{1,e_p\}\qquad(\norm w=1).
+\]
+The $\hat z_p$ are independent, and $\hat z_p=0$ if $n_p=0$. Divide the words with $n_p\ge1$ into $\cP_0=\{e_p>\delta\}$ and $\cP_i=\{2^{-i}\delta<e_p\le2^{1-i}\delta\}$, $i\ge1$. Along any $u\in N^R$ the prefixes in $\cP_i$ are consecutive. If $q$ is the longest of them, all the steps of $u$ from the others are determined by $q$, and the step from $q$ gains at most $R^{-1/2}\norm{\hat z_q}$. So the posterior mean of $f(u)$ is at most $\sum_{i\ge0}(W_i+W_i')$. Here $W'_i=R^{-1/2}\max_{p\in\cP_i}\norm{\hat z_p}$, and $W_i\ge0$ is the largest partial sum of $R^{-1/2}\sum\ip{p_\ell}{\hat z_{(p_1,\dots,p_{\ell-1})}}$, over the prefixes in $\cP_i$, along the words $p\in\cP_i$ without a proper extension in $\cP_i$. These words $p$ are extended by disjoint sets of more than $2^{-i}\delta(1+\tau^2)$ evaluations, so there are at most $2^i\kappa/\delta$ of them. Each partial sum is a walk with independent Gaussian steps and total variance at most $v_0=1$, or $v_i=2^{1-i}\delta$ for $i\ge1$. By L\'evy's inequality $\P(W_i\ge s)\le(2^i\kappa/\delta)e^{-s^2/(2v_i)}$. For $i=0$ this gives $\E(W_0-\lambda)_+\le\kappa^{-2\delta}/\delta\to0$. For $i\ge1$ it gives $\E W_i\le C\sqrt{v_i\ln(2^i\kappa/\delta)}$, and so $\sum_{i\ge1}\E W_i\le C'\sqrt{\delta\ln(\kappa/\delta)}$. Since $|\cP_i|\le2^iR\kappa/\delta$ and $\norm{\hat z_p}$ is a $\sqrt{v_i}$-Lipschitz function of a standard Gaussian vector and has mean at most $\sqrt{v_im}$,
+\[
+\sum_{i\ge0}\E W_i'\le\frac{C''}{\sqrt R}\Bigl(\sqrt m+\sqrt{\ln(R\kappa/\delta)}\Bigr)\to0,
+\]
+because $R\ge\kappa/m-1$. Altogether $V_1(k)\le(1+\delta+C'\sqrt{\delta}+o(1))\sqrt{2\ln\kappa}$ for every $\delta$, with constants that do not depend on $k$ or $\tau$.
+\end{proof}
+
+Together with Theorem~\ref{thm:law}, $V_R(k)/V_1(k)\le\min\{R,(1+o(1))\sst(\kappa)\}$ for every $R$.
+
 \section{Where the laws stop}\label{sec:limits}
 
 \paragraph{Observations that are not payoffs.}
-Theorem~\ref{thm:law} holds for any jointly Gaussian observations. Theorem~\ref{thm:gap} uses that one can evaluate $f$ itself. Without that, the logarithm disappears.
+Theorem~\ref{thm:law} holds for any jointly Gaussian observations. Theorems~\ref{thm:gap} and~\ref{thm:noise} use that one can evaluate $f$ itself, with the same precision everywhere. Without that, the logarithm disappears.
 
 \begin{proposition}\label{prop:sqrt}
 For every jointly Gaussian problem $(\cQ,\cA)$, with any noise, $V_R(k)\le\min\{R,\sqrt{2\pi k}\}\,V_1(k)$. There are problems with $V_k(k)=\sqrt{2k/\pi}$ and $V_1(k)\le C$, where $C$ is a universal constant.
@@ -273,6 +389,8 @@ For the example, let $z_p$ be independent standard normal variables indexed by t
 
 For one round, let $S$ be a set of $k$ words. For $p\in S$ let $h(p)$ be the number of elements of $S$ that have $p$ as a prefix, including $p$. Let $S_j=\{p\in S:2^j\le h(p)<2^{j+1}\}$. If $p\in S_j$ had two incomparable extensions in $S_j$ then $h(p)\ge2^{j+1}$, so $S_j$ is a disjoint union of chains. The last elements of different chains are incomparable and each has $h\ge2^j$, so there are at most $k/2^j$ chains, and each has at most $2^j$ elements because $h$ decreases strictly along it. A path $s$ meets $S_j$ in an initial part of one chain. Its signs agree with the chain except possibly at the last element met. So its contribution from $S_j$, multiplied by $\sqrt k$, is at most a partial sum of a random walk of length at most $2^j$, plus $\max_{p\in S}|z_p|$. By L\'evy's inequality the expected maximum over chains and paths is at most $C'\sqrt{2^j(1+\ln(k/2^j))}+\sqrt{2\ln(2k)}$. The sum over $0\le j\le\log_2k$ is at most $C\sqrt k$.
 \end{proof}
+
+The example is also a limit of optimization problems whose noise level depends on the point. Take $X=\cQ\cup\cA$, give the point $p\in\cQ$ the value $\eta z_p$ and no noise, and give the points of $\cA$ noise of variance $1/\eta$. As $\eta\to0$, evaluating a point of $\cA$ is useless, recommending a point of $\cQ$ is worth nothing, and the values tend to those of the proposition.
 
 \paragraph{Non-constant means and unknown hyperparameters.}
 In the middle of a campaign the posterior mean is not constant. If values are then measured from the best current mean, no multiplicative bound survives. The same happens at the very start if the covariance has one unknown parameter, because observations can then act as a map.
@@ -338,18 +456,30 @@ Covariance&length&rule&$V$&$\E\max f$&$r=1$&$2$&$4$&$8$&$|z|$\\\midrule
 \caption{Fraction of the sequential value kept by a standard batch heuristic, for the eight cases of Table~\ref{tab:ord}, and the guarantee of Theorem~\ref{thm:law}.}\label{fig:ord}
 \end{figure}
 
+\paragraph{Ordinary priors with noise.}
+Table~\ref{tab:noise} repeats the comparison for four of these cases with noise. The fraction kept by one batch does not rise with the noise. It falls from between $0.75$ and $0.84$ to about $0.7$, and then stays there. This does not contradict Theorem~\ref{thm:noise}, which says that the loss is bounded when $\kappa$ is, not that it disappears.
+
+\begin{table}[t]\centering\small
+\caption{Ordinary priors with noise level $\tau$ and $k=16$: fraction of the sequential value kept by a single batch. Standard errors are at most $0.015$.}\label{tab:noise}
+\begin{tabular}{lclccccc}\toprule
+&&&$\tau=0$&$0.5$&$1$&$2$&$4$\\
+Covariance&length&rule&$\kappa=16$&$12.8$&$8$&$3.2$&$0.9$\\\midrule
+\input{table_noise.tex}
+\end{tabular}
+\end{table}
+
 \paragraph{Formal verification.}
-The probabilistic core of Theorem~\ref{thm:law} is checked in Lean~4 with Mathlib, for an arbitrary probability law of the innovations: identity \eqref{eq:id} for every $A$, and the existence of a set $A$ of size $r$ that keeps the fraction $r/R$. The development has no \texttt{sorry} and uses only the standard axioms. The Gaussian input, Lemma~\ref{lem:inn}, and the results of Sections~\ref{sec:sharp}--\ref{sec:limits} are not formalised.
+The probabilistic core of Theorem~\ref{thm:law} is checked in Lean~4 with Mathlib, for an arbitrary probability law of the innovations: identity \eqref{eq:id} for every $A$, and the existence of a set $A$ of size $r$ that keeps the fraction $r/R$. The development has no \texttt{sorry} and uses only the standard axioms. The Gaussian input, Lemma~\ref{lem:inn}, and the results of Sections~\ref{sec:sharp}--\ref{sec:limits} are not formalised. The inequalities for the innovations in the proof of Theorem~\ref{thm:noise} were also checked numerically on random designs.
 
 \section{Discussion}
 
-For a Gaussian prior with constant mean and known covariance, the first look at the data can be worth a factor $\sst(k)$ over a blind choice of $k$ points (Theorem~\ref{thm:gap}). After that, the value per round only decreases (Theorem~\ref{thm:law}). Since $V_R(k)-V_r(k)\le(1-\frac rR)V_R(k)$, the law also bounds the increase in expected simple regret, by $(1-\frac rR)\E\max f$.
+For a Gaussian prior with constant mean and known covariance, the first look at the data can be worth a factor $\sst(k)$ over a blind choice of $k$ points (Theorem~\ref{thm:gap}), or $\sst(\kappa)$ with noise (Theorem~\ref{thm:noise}). After that, the value per round only decreases (Theorem~\ref{thm:law}). Since $V_R(k)-V_r(k)\le(1-\frac rR)V_R(k)$, the law also bounds the increase in expected simple regret, by $(1-\frac rR)\E\max f$.
 
 For practice there are two messages. First, sampling fantasies from the posterior is a sound way to parallelise \emph{any} rule, with an exact accounting of what each round contributes. Second, Proposition~\ref{prop:limits} indicates where rounds are really needed: when hyperparameters are uncertain, or when a good incumbent is already known. Rounds saved elsewhere are better spent there.
 
 Several questions remain open.
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
-\item With noisy evaluations of $f$, the total gap lies between $(1-o(1))\sst(k)$ and $\sqrt{2\pi k}$. Is the logarithm still there?
+\item With noise, what is the largest $V_R(k)/V_1(k)$ as a function of $R$ and $\kappa$? It is at most $\min\{R,(1+o(1))\sst(\kappa)\}$. The prior of Section~\ref{sec:noise} does not attain $R$ for small $R$ when $\tau$ is large, because a single batch can average the noise away at the first level.
 \item What is the exact constant when $R$ is comparable to $\sst(k)$? Corollary~\ref{cor:phase} leaves a factor of~$2$.
 \item Which properties of a stationary covariance make the loss as small as in Table~\ref{tab:ord}?
 \item What replaces the round law under a prior on hyperparameters, where a bound must depend on how much is unknown?

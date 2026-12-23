@@ -90,6 +90,14 @@ for e in sorted(E, key=lambda e: (e['rule'] != 'ei', e['rule'], e['kind'], e['el
     z = max(abs(x['z']) for x in e['rounds'])
     lines.append(f"{name[e['kind']]} & {e['ell']:g} & {rule[e['rule']]} & {e['V']:.2f} & {e['emax']:.2f} & {kept} & {z:.1f}\\\\")
 (ROOT / 'paper' / 'table_ordinary.tex').write_text('\n'.join(lines) + '\\bottomrule\n')
+lines, worst = [], 0
+for f in sorted(glob.glob(str(ROOT / 'results' / 'e4_*.json')), key=lambda f: (f.endswith('ucb.json'), f)):
+    kind, ell, ru = pathlib.Path(f).stem[3:].split('_')
+    rows = json.loads(open(f).read())
+    worst = max([worst] + [x['kept']['1'][1] for x in rows])
+    lines.append(f"{name[kind]} & {ell} & {rule[ru]} & " + ' & '.join(f"{x['kept']['1'][0]:.2f}" for x in rows) + '\\\\')
+(ROOT / 'paper' / 'table_noise.tex').write_text('\n'.join(lines) + '\\bottomrule\n')
+print('largest standard error in the noise table', worst)
 g = [x for x in d['gap'] if x['k'] in (10 ** 4, 10 ** 6, 10 ** 8, 10 ** 12)]
 (ROOT / 'paper' / 'table_gap.tex').write_text('\n'.join(
     f"$10^{{{int(round(np.log10(x['k'])))}}}$ & {x['s_star']:,.1f} & {x['lower_ratio']:.3f} & {x['nested_ratio']:.3f} & {x['upper_ratio']:.2f}\\\\" for x in g) + '\\bottomrule\n')
