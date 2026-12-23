@@ -1,0 +1,35 @@
+# Antes de enviar
+
+## Imprescindible
+
+- [ ] **Entender y comprobar cada demostración.** Firmas el artículo y tendrás que defenderlo ante los revisores. El orden más útil es: Teorema 2, Lema 7, Lema 9, Teorema 10.
+- [ ] **Que lo lea un experto** en probabilidad gaussiana o en optimización estocástica. El punto que más conviene atacar es la cota superior del Teorema 10.
+- [ ] **Buscar precedentes en MathSciNet y zbMATH**: "adaptivity gap" con "Gaussian process", "value of adaptive information", "adaption" con "Gaussian measure" y "maximum".
+- [ ] **Leer las referencias** que solo están comprobadas por sus datos bibliográficos (lista en [`ORIGINALIDAD.md`](ORIGINALIDAD.md)).
+- [ ] **Revisar autoría y afiliación.** El nombre lo tomé de tus manuscritos anteriores. Falta la afiliación.
+- [ ] **Adaptar la declaración de uso de IA** a la política de la revista. La actual dice que la IA propuso el problema y escribió las demostraciones, el código y el borrador.
+- [ ] Quitar la frase de "Related work" que cuenta dónde se buscó, o actualizarla con MathSciNet y zbMATH.
+- [ ] Hacer público el repositorio, o depositar el código en otro sitio, si el artículo lo cita.
+
+## Revista
+
+1. **Mathematics of Operations Research.** Primera opción: el resultado trata del valor de decidir por etapas y es matemática con demostraciones completas.
+2. **SIAM/ASA Journal on Uncertainty Quantification.** Si se quiere dar más peso a los procesos gaussianos.
+3. **Journal of Machine Learning Research.** Si se amplía la parte experimental.
+
+Comprueba en el JCR el cuartil vigente de cada una en su categoría. No lo he verificado.
+
+## Objeciones probables
+
+| Objeción | Respuesta |
+|---|---|
+| "El Teorema 2 es fácil una vez visto" | Es corto, pero exacto e inmejorable, y vale para cualquier covarianza y ruido. La parte técnica está en los Teoremas 8 y 10. |
+| "Los priors del peor caso son artificiales" | Sí, y el artículo lo dice. La tabla 2 enseña cuánto se pierde con kernels corrientes. |
+| "La cota explícita es floja con `k` pequeño" | Cierto: por debajo de `k ≈ 100` no mejora la cota sencilla `√(2πk)`. El resultado exacto es asintótico. |
+| "En la práctica la media no es constante" | La Proposición 13 prueba que entonces no hay cota multiplicativa posible. El Corolario 5 da la versión que sí se conserva. |
+
+## Cómo reforzarlo
+
+- Resolver el caso con ruido: hoy la brecha total queda entre `√(k/(2 ln k))` y `√(2πk)`.
+- Cerrar el factor 2 del Corolario 11 cuando `R` es comparable a `√(k/(2 ln k))`.
+- Formalizar en Lean el Lema 1, que completaría la verificación del Teorema 2.

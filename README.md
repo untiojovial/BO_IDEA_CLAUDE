@@ -1,0 +1,63 @@
+# ¿Cuánto vale una ronda de adaptación?
+
+Artículo: **"What is a round of adaptivity worth? Sharp laws for Gaussian process optimization"**
+([`paper/main.pdf`](paper/main.pdf), 13 páginas, en inglés, con todas las demostraciones).
+
+## La pregunta
+
+En optimización bayesiana se pueden evaluar los puntos uno a uno, aprendiendo de cada resultado, o en lotes, que es más rápido pero más ciego. ¿Cuánto se puede perder al agrupar `k` evaluaciones en pocas rondas?
+
+Jiang, Chai, González y Garnett (ICML 2020) aproximan la política secuencial óptima por el mejor lote, y dejan abierto si hay cotas explícitas de esa diferencia. El artículo da la respuesta para priors gaussianos.
+
+## Resultados
+
+`V_R(k)` es el mejor valor esperado con `k` evaluaciones en `R` rondas. Los teoremas suponen media constante y covarianza conocida.
+
+| Resultado | Enunciado | Estado |
+|---|---|---|
+| Ley de las rondas (Teorema 2) | `V_r(k) ≥ (r/R)·V_R(k)`, con cualquier covarianza y cualquier ruido | Demostrado. Núcleo verificado en Lean 4 |
+| La ley no se puede mejorar (Teorema 8) | El peor caso de `V_R/V_r` tiende a `R/r` | Demostrado |
+| Valor total de adaptarse (Teorema 10) | Sin ruido, el peor caso de `V_k/V_1` es `(1+o(1))·√(k/(2 ln k))` | Demostrado |
+| Rondas y presupuesto a la vez (Corolario 11) | Cotas uniformes en `R`, separadas por un factor 2 como mucho en el límite | Demostrado |
+| Dónde deja de valer (Proposiciones 12 y 13) | Con media no constante o un hiperparámetro desconocido no hay cota posible | Demostrado |
+
+La idea central: una política de `R` rondas se puede ejecutar con solo `r` rondas reales si las demás se sustituyen por muestras de su propia distribución a posteriori. El valor de la política resultante es **exactamente** la suma de lo que aportaban las rondas que siguen siendo reales.
+
+## Lo que no se afirma
+
+- Las demostraciones no las ha revisado ningún experto humano.
+- En Lean está la identidad del Teorema 2 dadas innovaciones independientes. El Lema 1 (que las innovaciones gaussianas lo son) y las secciones 4 a 6 no están formalizados.
+- La cota superior explícita converge despacio: con `k = 10⁶` es unas 3 veces `√(k/(2 ln k))`.
+- El peor caso no es el habitual. Con kernels corrientes y `k = 16`, un solo lote conserva entre el 71 % y el 95 % del valor secuencial.
+- La novedad se ha buscado en arXiv, OpenAlex y la web. **Faltan MathSciNet y zbMATH.** Ver [`docs/ORIGINALIDAD.md`](docs/ORIGINALIDAD.md).
+
+## Reproducir
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -e ".[dev]"
+pytest -q                                      # 17 tests, unos 15 s
+
+python experiments/e1_gap_constants.py         # tabla 1 y figura 2
+python experiments/e2_nested_spheres.py        # figura 1
+python experiments/e3_standard_priors.py m52 0.1 ei   # tabla 2: un caso por ejecución
+
+python paper/make_figures.py                   # tablas y figuras a partir de results/
+cd paper && latexmk -pdf main.tex
+```
+
+Los ocho casos de `e3` son los nombres de fichero `results/e3_<kernel>_<longitud>_<regla>.json`.
+
+Lean (hace falta [elan](https://github.com/leanprover/elan)):
+
+```bash
+cd lean && lake exe cache get && lake build
+```
+
+## Estructura
+
+- `paper/`: artículo, bibliografía, figuras.
+- `src/roundlaw/`: simulador, priors y cotas.
+- `experiments/`, `results/`, `tests/`: experimentos, sus salidas y las comprobaciones.
+- `lean/`: verificación formal.
+- `docs/`: originalidad y lista de tareas antes de enviar.
