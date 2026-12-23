@@ -26,4 +26,4 @@ De las demás referencias del artículo solo he comprobado los datos bibliográf
 
 ## Relación con tus otros repositorios
 
-En los que pude leer, ninguno trata el valor de las rondas de adaptación. BO_NOISE estudia lotes, pero con números aleatorios comunes. No pude leer BO_CHARGE_BATTERY ni los repositorios privados.
+En los que pude leer, ninguno trata el valor de las rondas de adaptación. BO_NOISE estudia lotes, pero con números aleatorios comunes. BO_CHARGE_BATTERY no lo pude leer.

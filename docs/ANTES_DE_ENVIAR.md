@@ -9,7 +9,7 @@
 - [ ] **Revisar autoría y afiliación.** El nombre lo tomé de tus manuscritos anteriores. Falta la afiliación.
 - [ ] **Adaptar la declaración de uso de IA** a la política de la revista. La actual dice que la IA propuso el problema y escribió las demostraciones, el código y el borrador.
 - [ ] Quitar la frase de "Related work" que cuenta dónde se buscó, o actualizarla con MathSciNet y zbMATH.
-- [ ] Hacer público el repositorio, o depositar el código en otro sitio, si el artículo lo cita.
+- [ ] Este repositorio ya es público, así que el borrador puede leerlo cualquiera. Decide si te conviene, y si la revista usa revisión anónima quita del artículo el enlace al repositorio.
 
 ## Revista
 
