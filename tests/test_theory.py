@@ -46,7 +46,7 @@ def nested_value(m, R, S, N, rng):
     best = np.zeros(N)
     for p in S:
         walk = np.zeros(N)
-        for i, lab in enumerate(p):
+        for i in range(len(p)):
             q = p[:i]
             if q in S:
                 u = dirs.setdefault(p[:i + 1], (lambda v: v / np.linalg.norm(v))(rng.standard_normal(m)))
@@ -83,7 +83,7 @@ def test_trunk_never_beats_the_law():
 def test_constants():
     assert chi_mean(1) == pytest.approx(np.sqrt(2 / np.pi))
     ratios = [gap_upper(10 ** e)[0] / s_star(10 ** e) for e in (4, 6, 8, 10, 12)]
-    assert all(x > y > 1 for x, y in zip(ratios, ratios[1:]))
+    assert all(x > y > 1 for x, y in itertools.pairwise(ratios))
 
 
 def test_sign_tree_gap_has_no_logarithm():

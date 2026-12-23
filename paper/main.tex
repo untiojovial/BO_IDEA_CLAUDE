@@ -35,7 +35,7 @@
 \maketitle
 
 \begin{abstract}
-Evaluating points in parallel saves time but gives up the chance to react to what has been seen. We determine the largest possible loss when the unknown function has a Gaussian process prior with constant mean and known covariance. Let $V_R(k)$ be the best expected value of a recommendation made after $k$ evaluations organised in $R$ rounds. We prove that $V_R(k)/R$ is non-increasing in $R$ for every such prior and every noise level, so cutting $R$ rounds to $r$ keeps at least the fraction $r/R$ of the value. The factor $r/R$ cannot be improved. The proof is constructive. Any policy, optimal or not, can be run with $R-r$ of its rounds replaced by samples from its own posterior, and the value of the resulting $r$-round policy is exactly the sum of the contributions of the rounds that remain real. We also find the exact leading order of the total gain from adaptivity: for noise-free evaluations the largest ratio between fully adaptive and one-round values is $(1+o(1))\sqrt{k/(2\ln k)}$. If evaluations have noise of variance $\tau^2$ and the prior variances are at most one, the same formula holds with $k$ replaced by $\kappa=k/(1+\tau^2)$, and the ratio is bounded when $\kappa$ is. This gives explicit bounds of the kind asked for by Jiang, Chai, Gonz\'alez and Garnett (2020). The laws need the hypotheses. With a non-constant mean, or with one unknown hyperparameter, a second round can be worth arbitrarily more than the first at a fixed budget. On ordinary kernels the loss is far smaller than the worst case. The probabilistic core of the first law, that is, the identity given independent innovations, is verified in Lean~4.
+Evaluating points in parallel saves time but gives up the chance to react to what has been seen. We determine the largest possible loss when the unknown function has a Gaussian process prior with constant mean and known covariance. Let $V_R(k)$ be the best expected value of a recommendation made after $k$ evaluations organised in $R$ rounds. We prove that $V_R(k)/R$ is non-increasing in $R$ for every such prior and every noise level, so cutting $R$ rounds to $r$ keeps at least the fraction $r/R$ of the value. The factor $r/R$ cannot be improved. The proof is constructive. Any policy, optimal or not, can be run with $R-r$ of its rounds replaced by samples from its own posterior, and the value of the resulting $r$-round policy is exactly the sum of the contributions of the rounds that remain real. We also find the exact leading order of the total gain from adaptivity: for noise-free evaluations the largest ratio between fully adaptive and one-round values is $(1+o(1))\sqrt{k/(2\ln k)}$. If evaluations have noise of variance $\tau^2$ and the prior variances are at most one, the same formula holds with $k$ replaced by $\kappa=k/(1+\tau^2)$, and the ratio is bounded when $\kappa$ is. This gives explicit bounds of the kind asked for by Jiang, Chai, Gonz\'alez and Garnett (2020). The laws need the hypotheses. With a non-constant mean, or with one unknown hyperparameter, a second round can be worth arbitrarily more than the first at a fixed budget. In simulations with ordinary kernels, a standard batch heuristic loses far less than the worst case. The probabilistic core of the first law, that is, the identity given independent innovations, is verified in Lean~4.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Bayesian optimization, adaptivity gap, batch evaluation, Gaussian processes, sequential design, value of information.
@@ -78,7 +78,7 @@ Let $\cQ$ and $\cA$ be finite sets, and let $(Y_q)_{q\in\cQ}$ and $(f_a)_{a\in\c
 \item \emph{Other linear payoffs:} $f_a$ may be an average of $f$ over contexts, the reward of a whole policy, or a portfolio.
 \end{itemize}
 
-An \emph{$R$-round policy with budget $k$} chooses sets $S_1,\dots,S_R\subset\cQ$ with $\sum_t|S_t|\le k$. The set $S_t$ may depend on the observations of rounds $1,\dots,t-1$ and on private randomness $U$. After round $R$ the policy chooses $a\in\cA$ from everything it has seen. Its value is $V(\pi)=\E f_a$, and $V_R(k)=\sup_\pi V(\pi)$. In noise-free optimization we also consider policies whose final choice must be an evaluated point, and write $A_R(k)$ for their best value. Thus $A_1(k)=\max_{|S|\le k}\E\max_{x\in S}f(x)$ and $A_R(k)\le V_R(k)$. All values are measured from the prior mean, which is zero.
+An \emph{$R$-round policy with budget $k$} chooses sets $S_1,\dots,S_R\subset\cQ$ with $\sum_t|S_t|\le k$. The set $S_t$ may depend on the observations of rounds $1,\dots,t-1$ and on private randomness $U$. After round $R$ the policy chooses $a\in\cA$ from everything it has seen. Its value is $V(\pi)=\E f_a$, and $V_R(k)=\sup_\pi V(\pi)$. In noise-free optimization we also consider policies whose final choice must be an evaluated point, and write $A_R(k)$ for their best value. Thus $A_1(k)=\max_{|S|\le k}\E\max_{x\in S}f(x)$ and $A_R(k)\le V_R(k)$. All values are measured from the prior mean, which is zero. Making the evaluations of a round one after the other loses nothing, so for $V_k(k)$ we may assume one evaluation per round.
 
 For $S\subset\cQ$ let $P_S$ be the orthogonal projection in $L^2$ onto $\spn\{Y_q:q\in S\}$. Then $\E[f_a\mid Y_S]=P_Sf_a$ and
 \begin{equation}\label{eq:one}
@@ -87,17 +87,17 @@ V_1(k)=\max_{|S|\le k}\E\max_{a\in\cA}P_Sf_a .
 If $S\subset S'$ then $\E\max_aP_Sf_a\le\E\max_aP_{S'}f_a$ by Jensen's inequality.
 
 \paragraph{Innovations.}
-For fixed disjoint sets $s_1,\dots,s_t$ let $e_t(s_1,\dots,s_t)$ be the vector obtained from $Y_{s_t}$ by subtracting its projection onto $\spn\{Y_q:q\in s_1\cup\dots\cup s_{t-1}\}$ and orthonormalising in a fixed order. Fill it up to $k$ coordinates with independent standard normal variables, which are part of the private randomness. We may assume that the sets chosen by a policy are disjoint, since repeating an element of $\cQ$ gives nothing. Define $\xi_t=e_t(S_1,\dots,S_t)$.
+For fixed disjoint sets $s_1,\dots,s_t$ let $e_t(s_1,\dots,s_t)$ be the vector obtained from $Y_{s_t}$ by subtracting its projection onto $\spn\{Y_q:q\in s_1\cup\dots\cup s_{t-1}\}$ and orthonormalising in a fixed order. Fill it up to $k$ coordinates with further standard normal variables, independent of each other, of $U$ and of the problem, which the policy ignores. We may assume that the sets chosen by a policy are disjoint, since repeating an element of $\cQ$ gives nothing. Define $\xi_t=e_t(S_1,\dots,S_t)$.
 
 \begin{lemma}\label{lem:inn}
-For every policy, $\xi_1,\dots,\xi_R$ are independent standard normal vectors in $\R^k$ and are independent of $U$. The observations up to round $t$ are a function of $(U,\xi_1,\dots,\xi_t)$ and conversely. Moreover
+For every policy, $\xi_1,\dots,\xi_R$ are independent standard normal vectors in $\R^k$ and are independent of $U$. The observations up to round $t$ are a function of $(U,\xi_1,\dots,\xi_t)$. Moreover, for every $a\in\cA$,
 \[
 \E[f_a\mid U,\xi_1,\dots,\xi_R]=\sum_{t=1}^R\ip{c_t(S_1,\dots,S_t;a)}{\xi_t},\qquad c_t(s_1,\dots,s_t;a)=\E[f_a\,e_t(s_1,\dots,s_t)],
 \]
 where the $c_t$ are deterministic functions.
 \end{lemma}
 \begin{proof}
-For fixed sets, $e_t(s_1,\dots,s_t)$ is standard normal and independent of $U$ and of $Y_{s_1},\dots,Y_{s_{t-1}}$. The event $\{S_1=s_1,\dots,S_t=s_t\}$ is determined by $U$ and $Y_{s_1},\dots,Y_{s_{t-1}}$. Hence, conditionally on that event and on the observations of rounds $1,\dots,t-1$, $\xi_t$ is standard normal. There are finitely many events, so $\xi_t$ is standard normal and independent of $(U,\xi_1,\dots,\xi_{t-1})$. Given $s_1,\dots,s_t$, the map from $(Y_{s_1},\dots,Y_{s_t})$ to the innovations is invertible once redundant observations are dropped. The formula is the expansion of $P_{s_1\cup\dots\cup s_R}f_a$ in an orthonormal system.
+For fixed sets, $e_t(s_1,\dots,s_t)$ is standard normal and independent of $U$ and of $Y_{s_1},\dots,Y_{s_{t-1}}$. The event $\{S_1=s_1,\dots,S_t=s_t\}$ is determined by $U$ and $Y_{s_1},\dots,Y_{s_{t-1}}$. Hence, conditionally on that event and on the observations of rounds $1,\dots,t-1$, $\xi_t$ is standard normal. There are finitely many events, so $\xi_t$ is standard normal and independent of $(U,\xi_1,\dots,\xi_{t-1})$. Given $s_1,\dots,s_t$, $(Y_{s_1},\dots,Y_{s_t})$ is a function of the innovations. By induction on $t$, $S_1,\dots,S_t$ and the observations are functions of $(U,\xi_1,\dots,\xi_t)$. The formula is the expansion of $P_{s_1\cup\dots\cup s_R}f_a$ in an orthonormal system.
 \end{proof}
 
 The lemma says that the \emph{design} $s_1,\dots,s_t$ alone fixes how informative round $t$ is about each payoff. The observed values enter only through $\xi_t$, whose law is always the same.
@@ -139,7 +139,7 @@ Three consequences are immediate.
 If $b$ divides $k$, some policy that evaluates batches of at most $b$ points in $k/b$ rounds has value at least $V_k(k)/b$.
 \end{corollary}
 \begin{proof}
-Take a sequential policy $\pi$ and $A_j=\{j,j+b,j+2b,\dots\}$ for $j=1,\dots,b$. These sets partition the $k$ rounds, so the average of $V(\pi_{A_j})$ over $j$ is $V(\pi)/b$, and each batch of $\pi_{A_j}$ has at most $b$ points.
+Take a policy $\pi$ with one evaluation in each of $k$ rounds, and $A_j=\{j,j+b,j+2b,\dots\}$ for $j=1,\dots,b$. These sets partition the $k$ rounds, so the average of $V(\pi_{A_j})$ over $j$ is $V(\pi)/b$, and each batch of $\pi_{A_j}$ has at most $b$ points.
 \end{proof}
 
 \begin{corollary}[Recommending an evaluated point]\label{cor:inc}
@@ -191,7 +191,7 @@ For all integers $1\le r\le R$,
 \[
 \lim_{k\to\infty}\ \sup\frac{V_R(k)}{V_r(k)}=\frac Rr ,
 \]
-where the supremum is over noise-free optimization problems with a centred Gaussian prior on a finite set. The same holds with any fixed noise level. For $2\le r\le R$, $\lim_{k}\sup A_R(k)/A_r(k)=\frac{R-1}{r-1}$.
+where the supremum is over noise-free optimization problems with a centred Gaussian prior on a finite set. The same holds with any fixed noise level, the prior variance being unrestricted. For $2\le r\le R$, $\lim_{k}\sup A_R(k)/A_r(k)=\frac{R-1}{r-1}$.
 \end{theorem}
 \begin{proof}
 The upper bounds are Theorem~\ref{thm:law} and Corollary~\ref{cor:inc}. For the lower bound take $m=\lfloor k/R\rfloor$. As $k\to\infty$ with $R$ fixed, $\E\norm z\sim\sqrt m$, so \eqref{eq:nlow} gives $V_R(k)\ge(1-\delta-o(1))\sqrt{mR}$, and \eqref{eq:nup} gives $V_1(k)\le(1+o(1))\sqrt{m/R}$. Theorem~\ref{thm:law} gives $V_r(k)\le rV_1(k)$. The ratio is at least $(1-\delta-o(1))R/r$, and $\delta$ is arbitrary.
@@ -439,7 +439,7 @@ $k$&$\sst(k)$&lower, $A_2/A_1$&lower, $V_k/V_1$&upper \eqref{eq:explicit}\\\midr
 \end{figure}
 
 \paragraph{Ordinary priors.}
-The worst case is not the typical case. We took a $16\times16$ grid on the unit square, five standard covariances of unit variance, $k=16$ noise-free evaluations and three usual sequential rules: expected improvement (EI), an upper confidence bound (UCB) and Thompson sampling. For $r=1,2,4,8$ rounds we used a standard heuristic: choose each batch with posterior fantasies, then replace the fantasies by the data. Table~\ref{tab:ord} and Figure~\ref{fig:ord} give the value as a fraction of that of the same rule run sequentially, over $4000$ simulated campaigns. One batch keeps between $71\%$ and $95\%$, four rounds at least $92\%$, and eight rounds at least $97\%$. The guarantee of Theorem~\ref{thm:law} is $r/16$. It is a floor for hard priors, not a forecast for smooth ones.
+The worst case is not the typical case. We took a $16\times16$ grid on the unit square, five standard covariances of unit variance, $k=16$ noise-free evaluations and three usual sequential rules: expected improvement (EI), an upper confidence bound (UCB) and Thompson sampling. For $r=1,2,4,8$ rounds we used a standard heuristic: choose each batch with posterior fantasies, then replace the fantasies by the data. Table~\ref{tab:ord} and Figure~\ref{fig:ord} give the value as a fraction of that of the same rule run sequentially, over $4000$ simulated campaigns. One batch keeps between $71\%$ and $95\%$, four rounds at least $91\%$, and eight rounds at least $97\%$. Theorem~\ref{thm:law} guarantees the fraction $r/16$, and guarantees it for the best $r$-round policy, not for this heuristic. It is a floor for hard priors, not a forecast for smooth ones.
 
 The same runs test identity \eqref{eq:id}. For each prior, rule and $r$ we compiled the rule to the $r$ rounds with the largest contributions, ranked on an independent sample, and compared the simulated value of $\pi_A$ with $\sum_{t\in A}T_t$. The largest of the $32$ standardised differences was $2.4$. In a second test, a separate implementation, which draws $f$ and conditions on noisy readings without using innovations, agreed as well.
 
@@ -453,11 +453,11 @@ Covariance&length&rule&$V$&$\E\max f$&$r=1$&$2$&$4$&$8$&$|z|$\\\midrule
 
 \begin{figure}[t]\centering
 \includegraphics[width=.62\textwidth]{figures/ordinary.pdf}
-\caption{Fraction of the sequential value kept by a standard batch heuristic, for the eight cases of Table~\ref{tab:ord}, and the guarantee of Theorem~\ref{thm:law}.}\label{fig:ord}
+\caption{Fraction of the sequential value kept by a standard batch heuristic, for the eight cases of Table~\ref{tab:ord}, and the fraction $r/16$ that Theorem~\ref{thm:law} guarantees for the best $r$-round policy.}\label{fig:ord}
 \end{figure}
 
 \paragraph{Ordinary priors with noise.}
-Table~\ref{tab:noise} repeats the comparison for four of these cases with noise. The fraction kept by one batch does not rise with the noise. It falls from between $0.75$ and $0.84$ to about $0.7$, and then stays there. This does not contradict Theorem~\ref{thm:noise}, which says that the loss is bounded when $\kappa$ is, not that it disappears.
+Table~\ref{tab:noise} repeats the comparison for four of these cases with noise. The fraction kept by one batch does not rise with the noise. It falls from between $0.75$ and $0.84$ without noise to between $0.68$ and $0.76$, and changes little with $\tau$ after that. This does not contradict Theorem~\ref{thm:noise}, which says that the loss is bounded when $\kappa$ is, not that it disappears.
 
 \begin{table}[t]\centering\small
 \caption{Ordinary priors with noise level $\tau$ and $k=16$: fraction of the sequential value kept by a single batch. Standard errors are at most $0.015$.}\label{tab:noise}
@@ -469,11 +469,11 @@ Covariance&length&rule&$\kappa=16$&$12.8$&$8$&$3.2$&$0.9$\\\midrule
 \end{table}
 
 \paragraph{Formal verification.}
-The probabilistic core of Theorem~\ref{thm:law} is checked in Lean~4 with Mathlib, for an arbitrary probability law of the innovations: identity \eqref{eq:id} for every $A$, and the existence of a set $A$ of size $r$ that keeps the fraction $r/R$. The development has no \texttt{sorry} and uses only the standard axioms. The Gaussian input, Lemma~\ref{lem:inn}, and the results of Sections~\ref{sec:sharp}--\ref{sec:limits} are not formalised. The inequalities for the innovations in the proof of Theorem~\ref{thm:noise} were also checked numerically on random designs.
+The probabilistic core of Theorem~\ref{thm:law} is checked in Lean~4 with Mathlib, for an arbitrary probability law of the innovations: identity \eqref{eq:id} for every $A$, and the existence of a set $A$ of size $r$ that keeps the fraction $r/R$. The policies are deterministic there; private randomness is covered by conditioning on $U$. The development has no \texttt{sorry} and uses only the standard axioms. The Gaussian input, Lemma~\ref{lem:inn}, and the results of Sections~\ref{sec:sharp}--\ref{sec:limits} are not formalised. The inequalities for the innovations in the proof of Theorem~\ref{thm:noise} were also checked numerically on random designs.
 
 \section{Discussion}
 
-For a Gaussian prior with constant mean and known covariance, the first look at the data can be worth a factor $\sst(k)$ over a blind choice of $k$ points (Theorem~\ref{thm:gap}), or $\sst(\kappa)$ with noise (Theorem~\ref{thm:noise}). After that, the value per round only decreases (Theorem~\ref{thm:law}). Since $V_R(k)-V_r(k)\le(1-\frac rR)V_R(k)$, the law also bounds the increase in expected simple regret, by $(1-\frac rR)\E\max f$.
+For a Gaussian prior with constant mean and known covariance, the first look at the data can be worth a factor $\sst(k)$ over a blind choice of $k$ points (Theorem~\ref{thm:gap}), or $\sst(\kappa)$ with noise (Theorem~\ref{thm:noise}). The value per round never increases with the number of rounds (Theorem~\ref{thm:law}). Since $V_R(k)-V_r(k)\le(1-\frac rR)V_R(k)$, the law also bounds the increase in expected simple regret, by $(1-\frac rR)\E\max f$.
 
 For practice there are two messages. First, sampling fantasies from the posterior is a sound way to parallelise \emph{any} rule, with an exact accounting of what each round contributes. Second, Proposition~\ref{prop:limits} indicates where rounds are really needed: when hyperparameters are uncertain, or when a good incumbent is already known. Rounds saved elsewhere are better spent there.
 

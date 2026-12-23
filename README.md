@@ -29,7 +29,7 @@ La idea central: una política de `R` rondas se puede ejecutar con solo `r` rond
 - Las demostraciones no las ha revisado ningún experto humano.
 - En Lean está la identidad del Teorema 2 dadas innovaciones independientes. El Lema 1 (que las innovaciones gaussianas lo son) y las secciones 4 a 7 no están formalizados.
 - La cota superior explícita converge despacio: con `k = 10⁶` es unas 3 veces `√(k/(2 ln k))`.
-- El peor caso no es el habitual. Con kernels corrientes y `k = 16`, un solo lote conserva entre el 71 % y el 95 % del valor secuencial sin ruido. En los cuatro casos que repetí con ruido, entre el 68 % y el 76 %.
+- El peor caso no es el habitual. Con kernels corrientes y `k = 16`, un solo lote elegido con la heurística habitual conserva entre el 71 % y el 95 % del valor de la misma regla ejecutada en secuencia, sin ruido. En los cuatro casos que repetí con ruido, entre el 68 % y el 76 %.
 - La novedad se ha buscado en arXiv, OpenAlex y la web. **Faltan MathSciNet y zbMATH.** Ver [`docs/ORIGINALIDAD.md`](docs/ORIGINALIDAD.md).
 
 ## Reproducir

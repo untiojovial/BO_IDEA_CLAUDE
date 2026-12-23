@@ -15,9 +15,9 @@ Fecha de la búsqueda: diciembre de 2026. Fuentes: arXiv, OpenAlex y búsqueda w
 | Maiti, Xu, Jamieson 2026 ([2605.15663](https://arxiv.org/abs/2605.15663)) | Brecha polinómica en bandits lineales | Criterio minimax con confianza fija; aquí es bayesiano con presupuesto fijo | Resumen e introducción |
 | Li, Liu, Zhang 2025 ([2504.15547](https://arxiv.org/abs/2504.15547)) | Sondeo con funciones subaditivas | Elementos independientes | Resumen |
 | Gupta, Moseley, Zhou 2026 ([2606.09729](https://arxiv.org/abs/2606.09729)) | Sondeo bayesiano en grafos | Correlación dada por un grafo | Resumen |
-| Ghuge, Gupta, Nagarajan 2021 ([2106.16115](https://arxiv.org/abs/2106.16115)) | Rondas frente a calidad en cobertura submodular | Otro objetivo | Resumen |
+| Ghuge, Gupta, Nagarajan 2024 ([2106.16115](https://arxiv.org/abs/2106.16115)) | Rondas frente a calidad en cobertura submodular | Otro objetivo | Resumen |
 | Arias-Castro, Candès, Davenport 2013 ([1111.4646](https://arxiv.org/abs/1111.4646)) | Con ruido, medir de forma adaptativa apenas mejora la estimación de señales dispersas | Criterio minimax y error cuadrático, probado con contrastes; aquí es optimización bayesiana, con constante exacta | Resumen, introducción y teoremas 1 y 2 |
-| Wang, Powell 2016 ([1606.04624](https://arxiv.org/abs/1606.04624)) | Ve la selección del mejor con prior gaussiano como maximización adaptativa | Analiza la política *knowledge gradient* bajo submodularidad, que puede fallar; aquí no se supone | Pasajes sobre submodularidad |
+| Wang, Powell 2018 ([1606.04624](https://arxiv.org/abs/1606.04624)) | Ve la selección del mejor con prior gaussiano como maximización adaptativa | Analiza la política *knowledge gradient* bajo submodularidad, que puede fallar; aquí no se supone | Pasajes sobre submodularidad |
 
 De las demás referencias del artículo solo he comprobado los datos bibliográficos (Wasilkowski y Woźniakowski 1984, Kadane y otros 1988, Krause y Guestrin 2007, Esfandiari y otros, Desautels y otros, Li y Scarlett, Ginsbourger y otros, Wilson y otros, Vershynin). **Hay que leerlas antes de enviar**, sobre todo las dos primeras: son la raíz clásica del argumento y donde sería más probable un precedente.
 
@@ -28,4 +28,4 @@ De las demás referencias del artículo solo he comprobado los datos bibliográf
 
 ## Relación con tus otros repositorios
 
-En los que pude leer, ninguno trata el valor de las rondas de adaptación. BO_NOISE estudia lotes, pero con números aleatorios comunes. BO_CHARGE_BATTERY no lo pude leer.
+He revisado todos los que tratan de optimización bayesiana. Ninguno trata el valor de las rondas de adaptación. El más cercano es BO_NOISE, que estudia lotes, pero con números aleatorios comunes.

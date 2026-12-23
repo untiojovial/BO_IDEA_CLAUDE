@@ -122,9 +122,7 @@ def batch_values(K, k, sizes, rule, N, seed, noise=0.0):
     st = State(K, N, noise)
     f = RULES[rule]
     t = 0
-    r = np.arange(N)
     for b in sizes:
-        start_mu = st.mu_xi.copy()
         xis = rng.standard_normal((N, b))
         for j in range(b):
             st.evaluate(f(st, t, rng), rng.standard_normal(N), xis[:, j])
