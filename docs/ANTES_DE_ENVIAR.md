@@ -4,11 +4,13 @@
 
 - [ ] **Entender y comprobar cada demostración.** Firmas el artículo y tendrás que defenderlo ante los revisores. El orden más útil es: Teorema 2, Lema 7, Lema 9, Teorema 10, Lema 13, Teorema 12.
 - [ ] **Que lo lea un experto** en probabilidad gaussiana o en optimización estocástica. El punto que más conviene atacar es la cota superior del Teorema 10, y después el Teorema 12, que es la demostración más larga y la más reciente.
-- [ ] **Buscar precedentes en MathSciNet y zbMATH**: "adaptivity gap" con "Gaussian process", "value of adaptive information", "adaption" con "Gaussian measure" y "maximum".
+- [x] Buscar precedentes en zbMATH Open. Hecho en diciembre de 2026, sin encontrar ninguno (detalle en [`ORIGINALIDAD.md`](ORIGINALIDAD.md)).
+- [ ] **Buscar precedentes en MathSciNet**, con el acceso de una universidad: "adaptivity gap" con "Gaussian process", "value of adaptive information", "adaption" con "Gaussian measure" y "maximum".
+- [ ] **Leer el texto completo de Kadane, Wasilkowski y Woźniakowski (1988)**, sobre todo los ejemplos 1 y 2. Debería abrirse gratis en un navegador: <https://doi.org/10.1016/0885-064X(88)90010-6>.
 - [ ] **Leer las referencias** que solo están comprobadas por sus datos bibliográficos (lista en [`ORIGINALIDAD.md`](ORIGINALIDAD.md)).
 - [ ] **Revisar autoría y afiliación.** El nombre lo tomé de tus manuscritos anteriores. Falta la afiliación.
 - [ ] **Adaptar la declaración de uso de IA** a la política de la revista. La actual dice que la IA propuso el problema y escribió las demostraciones, el código y el borrador.
-- [ ] Quitar la frase de "Related work" que cuenta dónde se buscó, o actualizarla con MathSciNet y zbMATH.
+- [ ] Quitar la frase de "Related work" que cuenta dónde se buscó, o actualizarla con MathSciNet.
 - [ ] Este repositorio ya es público, así que el borrador puede leerlo cualquiera. Decide si te conviene, y si la revista usa revisión anónima quita del artículo el enlace al repositorio.
 
 ## Revista
