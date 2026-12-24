@@ -1,6 +1,6 @@
 # Originalidad
 
-Fecha de la búsqueda: diciembre de 2026. Fuentes: arXiv, OpenAlex, zbMATH Open (por su API) y búsqueda web general.
+Fecha de la búsqueda: diciembre de 2026. Fuentes: arXiv, OpenAlex (también en texto completo), zbMATH Open (por su API) y búsqueda web general.
 
 **Resultado:** no he encontrado ningún trabajo con la ley de las rondas, su optimalidad, la constante `√(k/(2 ln k))` ni su versión con ruido.
 **Alcance:** no haber encontrado un precedente no demuestra que no exista. Falta MathSciNet, que requiere una suscripción institucional.
@@ -14,6 +14,16 @@ Fecha de la búsqueda: diciembre de 2026. Fuentes: arXiv, OpenAlex, zbMATH Open 
 - También se revisaron las 71 citas de Wasilkowski y Woźniakowski 1984 y las 8 de Kadane y otros 1988 que registra OpenAlex. Se miraron los títulos, y los resúmenes de las que parecían próximas.
 
 Límite: zbMATH busca en títulos, resúmenes y reseñas, no en el texto completo.
+
+## Búsqueda en texto completo (OpenAlex)
+
+Para compensar la falta de MathSciNet se buscó dentro del texto de los artículos, tesis y congresos que OpenAlex tiene indexados:
+
+- `"adaptivity gap"` con `"Gaussian process"` (48), con `"Bayesian optimization"` (19), con `"knowledge gradient"` (9), con `"multivariate normal"` (10) y con `Sudakov` (3).
+- `"rounds of adaptivity"` con `"Gaussian process"` (48).
+- `"adaptive information"` con `"Gaussian measure"` y `maximum` (16).
+
+De cada consulta se miraron los títulos de los 40 primeros resultados, y los resúmenes de los que parecían próximos. Ninguno contiene los teoremas. Los más cercanos tratan recompensas submodulares, cajas independientes (*Pandora's box*) o identificación de hipótesis.
 
 ## Trabajos más cercanos
 
@@ -34,7 +44,18 @@ Límite: zbMATH busca en títulos, resúmenes y reseñas, no en el texto complet
 | Myers 2026 ([Zenodo](https://doi.org/10.5281/zenodo.25256390)) | Ventaja en información de medir de forma adaptativa con fuentes no gaussianas | Con fuentes gaussianas la ventaja es cero; aquí la recompensa es un máximo | Secciones 1 a 3 |
 | Wang, Powell 2018 ([1606.04624](https://arxiv.org/abs/1606.04624)) | Ve la selección del mejor con prior gaussiano como maximización adaptativa | Analiza la política *knowledge gradient* bajo submodularidad, que puede fallar; aquí no se supone | Pasajes sobre submodularidad |
 
-De las demás referencias del artículo solo he comprobado los datos bibliográficos (Krause y Guestrin 2007, Esfandiari y otros, Desautels y otros, Li y Scarlett, Ginsbourger y otros, Wilson y otros, Vershynin). De Li e Ylvisaker 1989 solo he leído la reseña de zbMATH. **Hay que leerlas antes de enviar.**
+Otras referencias, contrastadas con su texto:
+
+| Referencia | Qué se comprobó |
+|---|---|
+| Krause, Guestrin 2007 ([PDF](https://las.inf.ethz.ch/files/krause07nonmyopic-long.pdf)) | Sección 4 y teorema 1. Con covarianza conocida no hay ventaja secuencial para aprender el proceso; con un parámetro desconocido, el exceso está acotado por su entropía |
+| Esfandiari, Karbasi, Mirrokni 2021 ([1911.03620](https://arxiv.org/abs/1911.03620)) | Resumen y teorema 12: basta un número polilogarítmico de rondas |
+| Desautels, Krause, Burdick 2014 ([1206.6402](https://arxiv.org/abs/1206.6402)) | Resumen y discusión de la cota: el factor no depende del tamaño del lote |
+| Li, Scarlett 2022 ([2110.07788](https://arxiv.org/abs/2110.07788)) | Resumen: `O(log log T)` lotes |
+| Ginsbourger, Le Riche, Carraro 2010 ([HAL](https://hal.science/hal-00260579)) | Sección 4.2: los valores ficticios son la media o una constante, no muestras |
+| Wilson, Hutter, Deisenroth 2018 ([1805.10196](https://arxiv.org/abs/1805.10196)) | Pasajes sobre valores ficticios muestreados de la distribución a posteriori |
+
+**Sin leer por completo:** Kadane y otros 1988, Ritter 1990 y Li e Ylvisaker 1989 (solo sus reseñas en zbMATH) y el libro de Vershynin (solo se comprobó en qué sección está la desigualdad). El artículo no se apoya en ninguna demostración de los tres primeros: el hecho lineal que se les atribuye se deduce del Lema 1, y ahora se escribe ahí.
 
 ## Qué es conocido y qué es nuevo
 

@@ -2,7 +2,11 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype}
+\ifdefined\anonymousversion
+\usepackage[margin=1in]{geometry}\usepackage{setspace}\onehalfspacing
+\else
 \usepackage[margin=2.7cm]{geometry}
+\fi
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,enumitem}
 \usepackage[round]{natbib}
 \usepackage[hidelinks]{hyperref}
@@ -28,14 +32,18 @@
 \setlength{\belowcaptionskip}{5pt}
 
 \title{What is a round of adaptivity worth?\\ Sharp laws for Gaussian process optimization}
+\ifdefined\anonymousversion
+\author{}\date{}
+\else
 \author{Eduardo P\'erez Gonz\'alez}
-\date{Draft of 23 December 2026}
+\date{Draft of 24 December 2026}
+\fi
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Evaluating points in parallel saves time but gives up the chance to react to what has been seen. We determine the largest possible loss when the unknown function has a Gaussian process prior with constant mean and known covariance. Let $V_R(k)$ be the best expected value of a recommendation made after $k$ evaluations organised in $R$ rounds. We prove that $V_R(k)/R$ is non-increasing in $R$ for every such prior and every noise level, so cutting $R$ rounds to $r$ keeps at least the fraction $r/R$ of the value. The factor $r/R$ cannot be improved. The proof is constructive. Any policy, optimal or not, can be run with $R-r$ of its rounds replaced by samples from its own posterior, and the value of the resulting $r$-round policy is exactly the sum of the contributions of the rounds that remain real. We also find the exact leading order of the total gain from adaptivity: for noise-free evaluations the largest ratio between fully adaptive and one-round values is $(1+o(1))\sqrt{k/(2\ln k)}$. If evaluations have noise of variance $\tau^2$ and the prior variances are at most one, the same formula holds with $k$ replaced by $\kappa=k/(1+\tau^2)$, and the ratio is bounded when $\kappa$ is. This gives explicit bounds of the kind asked for by Jiang, Chai, Gonz\'alez and Garnett (2020). The laws need the hypotheses. With a non-constant mean, or with one unknown hyperparameter, a second round can be worth arbitrarily more than the first at a fixed budget. In simulations with ordinary kernels, a standard batch heuristic loses far less than the worst case. The probabilistic core of the first law, that is, the identity given independent innovations, is verified in Lean~4.
+Evaluating points in parallel saves time but gives up the chance to react to what has been seen. We determine the largest possible loss when the unknown function has a Gaussian process prior with constant mean and known covariance. Let $V_R(k)$ be the best expected value of a recommendation made after $k$ evaluations organised in $R$ rounds. We prove that $V_R(k)/R$ is non-increasing in $R$ for every such prior and every noise level, so cutting $R$ rounds to $r$ keeps at least the fraction $r/R$ of the value, and that this factor cannot be improved. The proof is constructive. Any policy can be run with $R-r$ of its rounds replaced by samples from its own posterior, and the value of the result is exactly the sum of the contributions of the rounds that remain real. For noise-free evaluations, the largest ratio between fully adaptive and one-round values is $(1+o(1))\sqrt{k/(2\ln k)}$. If evaluations have noise of variance $\tau^2$ and the prior variances are at most one, $k$ is replaced by $\kappa=k/(1+\tau^2)$, and the ratio is bounded when $\kappa$ is. The hypotheses matter: with a non-constant mean, or with one unknown hyperparameter, a second round can be worth arbitrarily more than the first at a fixed budget. In simulations with ordinary kernels, a standard batch heuristic loses far less than the worst case. The identity behind the first law, given independent innovations, is verified in Lean~4.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Bayesian optimization, adaptivity gap, batch evaluation, Gaussian processes, sequential design, value of information.
@@ -67,7 +75,7 @@ Let $f$ be a Gaussian process with constant mean, which we take to be zero, and 
 In general, adaptivity can be worth a great deal because early observations may say \emph{where} the information is. The active-search example of \citet{jiang2018} hides a map to a treasure in a binary tree. Under a Gaussian prior with known covariance there are no such maps. The posterior covariance does not depend on the observed values, so observations move the posterior mean but never reveal that one region is more informative than another. This fact is classical, and it is the reason why adaption does not help for linear problems under Gaussian measures. \citet{ww84} prove it for exact observations and a class of measures that contains the Gaussian ones, and \citet{liylvisaker} give a short proof. \citet{kadane} extend it to independent additive normal noise, and show by examples that it can fail badly for other kinds of noise. \citet{ww84} remark that no work on adaptive information for nonlinear problems in the average case existed, and hope for it. Optimization is such a problem, and there adaptivity does help. On Brownian motion the average error of the best nonadaptive method is of order $k^{-1/2}$ \citep{ritter}, while adaptive ones reach every polynomial rate \citep{chh}. Those are rates of regret for one process. The round law measures the effect on the value, for every Gaussian prior and every budget.
 
 \paragraph{Related work.}
-Adaptivity gaps have been studied mostly for \emph{stochastic probing}, where independent elements are revealed one at a time and the reward is a set function of the active ones: the gap is constant for submodular functions, and results for XOS and subadditive functions are given by \citet{gns} and \citet{li2025}. \citet{ghuge} give trade-offs between rounds and quality for stochastic submodular cover, \citet{esfandiari} for adaptive submodular maximization, and \citet{bpg} study a probing problem with correlations given by a graph. In our problem the reward is a maximum of correlated Gaussian variables, evaluations of different points inform about each other, and the gap grows with the budget. For Gaussian processes, \citet{krause} bound the gap for \emph{learning} the process under information criteria, and \citet{jiang2018} give a lower bound for active search. Another line bounds the regret of particular batch rules: \citet{desautels} show that hallucinating observations preserves the regret rate of GP-UCB up to constants, and \citet{li} obtain near-optimal regret with few batches. Those results hold for regular kernels and long horizons. Ours compare optimal values, for every covariance and every $k$. \citet{wang} cast ranking and selection with a Gaussian prior as adaptive maximization, and point out that adaptive submodularity, which would give constant-factor guarantees, can fail. In linear bandits, \citet{maiti} construct action sets with a polynomial gap for a minimax, fixed-confidence criterion. For sparse signals observed in noise, \citet{acd} show by a testing argument that adaptive linear measurements improve the minimax estimation error by little. Theorem~\ref{thm:noise} is a Bayesian statement of the same spirit for optimization, with a different proof. The textbook of \citet[Section~11.3]{garnett} describes the adaptivity gap of Bayesian optimization and gives no bound for it. Sampling fantasies to choose a batch is common practice \citep{ginsbourger,wilson}, and Algorithm~11.1 of \citet{garnett} does so for any sequential rule. Theorem~\ref{thm:law} shows what it guarantees. For the mutual information between linear measurements and a linear target, a recent preprint of \citet{myers} bounds the advantage of adaptive designs, which is zero for Gaussian sources, by the distance of the source from a Gaussian. Searches of arXiv, OpenAlex, zbMATH Open and the web in December 2026 did not turn up any of Theorems~\ref{thm:law}, \ref{thm:sharp}, \ref{thm:gap} and~\ref{thm:noise}.
+Adaptivity gaps have been studied mostly for \emph{stochastic probing}, where independent elements are revealed one at a time and the reward is a set function of the active ones: the gap is constant for submodular functions, and results for XOS and subadditive functions are given by \citet{gns} and \citet{li2025}. \citet{ghuge} give trade-offs between rounds and quality for stochastic submodular cover, \citet{esfandiari} show that polylogarithmically many rounds suffice for adaptive submodular maximization, and \citet{bpg} study a probing problem with correlations given by a graph. In our problem the reward is a maximum of correlated Gaussian variables, evaluations of different points inform about each other, and the gap grows with the budget. For \emph{learning} a Gaussian process under information criteria, \citet{krause} note that sequential design has no advantage when the covariance is known, and bound the advantage by the entropy of the unknown parameter when it is not. For active search, \citet{jiang2018} give a lower bound on the gap. Another line bounds the regret of particular batch rules: \citet{desautels} show that hallucinating observations preserves the regret rate of GP-UCB up to constants, and \citet{li} obtain near-optimal regret with few batches. Those results hold for regular kernels and long horizons. Ours compare optimal values, for every covariance and every $k$. \citet{wang} cast ranking and selection with a Gaussian prior as adaptive maximization, and point out that adaptive submodularity, which would give constant-factor guarantees, can fail. In linear bandits, \citet{maiti} construct action sets with a polynomial gap for a minimax, fixed-confidence criterion. For sparse signals observed in noise, \citet{acd} show by a testing argument that adaptive linear measurements improve the minimax estimation error by little. Theorem~\ref{thm:noise} is a Bayesian statement of the same spirit for optimization, with a different proof. The textbook of \citet[Section~11.3]{garnett} describes the adaptivity gap of Bayesian optimization and gives no bound for it. Choosing a batch by pretending that pending results are known is common practice. The pretended value can be the posterior mean or a constant \citep{ginsbourger}, or a sample from the posterior \citep{wilson}, and Algorithm~11.1 of \citet{garnett} does this for any sequential rule. Theorem~\ref{thm:law} shows what it guarantees. For the mutual information between linear measurements and a linear target, a recent preprint of \citet{myers} bounds the advantage of adaptive designs, which is zero for Gaussian sources, by the distance of the source from a Gaussian. To our knowledge Theorems~\ref{thm:law}, \ref{thm:sharp}, \ref{thm:gap} and~\ref{thm:noise} are new.
 
 \section{Model}\label{sec:model}
 
@@ -101,6 +109,8 @@ For fixed sets, $e_t(s_1,\dots,s_t)$ is standard normal and independent of $U$ a
 \end{proof}
 
 The lemma says that the \emph{design} $s_1,\dots,s_t$ alone fixes how informative round $t$ is about each payoff. The observed values enter only through $\xi_t$, whose law is always the same.
+
+The linear case follows at once. Given all the data, the variance of $f_a$ is $\E f_a^2-\sum_t\norm{c_t(S_1,\dots,S_t;a)}^2$, which depends on the data only through the design. The mean squared error of an adaptive policy in a linear estimation problem is therefore an average of the errors of fixed designs, and the best of these does at least as well. This is the classical statement that adaption does not help. In optimization the payoff $f_a$ is itself chosen from the data, and the argument no longer applies.
 
 \section{The round law}\label{sec:law}
 
@@ -205,7 +215,7 @@ For $A_R$ use the prior with $R-1$ levels and $m=\lfloor(k-1)/(R-1)\rfloor$. Lea
 
 \section{The total value of adaptivity}\label{sec:gap}
 
-Theorem~\ref{thm:law} allows a gap of order $k$ for fully sequential policies. For noise-free optimization the true maximum is much smaller, because a single batch can already look at $k$ values of $f$. We need a lower bound on what it finds. Sudakov's inequality \citep[see][]{vershynin} gives $\eps\sqrt{\ln n}$, up to a factor $1+o(1)$, for $n$ points at mutual distance $\eps$. If each point is at distance $\eps$ from the \emph{span} of its predecessors, the constant improves by $\sqrt2$, and this is what makes the final result sharp.
+Theorem~\ref{thm:law} allows a gap of order $k$ for fully sequential policies. For noise-free optimization the true maximum is much smaller, because a single batch can already look at $k$ values of $f$. We need a lower bound on what it finds. For $n$ points at mutual distance at least $\eps$, comparison with independent variables of variance $\eps^2/2$ by the Sudakov--Fernique inequality \citep[Section~7.2]{vershynin} gives $\eps\sqrt{\ln n}$, up to a factor $1+o(1)$. If each point is at distance $\eps$ from the \emph{span} of its predecessors, the constant improves by $\sqrt2$, and this is what makes the final result sharp.
 
 \begin{lemma}[Sequential separation]\label{lem:sep}
 Let $\xi_1,\dots,\xi_n$ be independent standard normal variables, $X_0=0$ and $X_j=w_j+\eps_j\xi_j$ with $w_j\in\spn\{\xi_1,\dots,\xi_{j-1}\}$, $\eps_j\ge\eps\ge0$ and $\E X_j^2\le D^2$. For $T>0$ let $q=\P(\xi_1>T)$, let $\varphi$ be the standard normal density, and let $I$ be the first $j\ge1$ with $\xi_j>T$, or $I=0$ if there is none. Then
@@ -234,7 +244,11 @@ For every $k\ge3$, every $2\le n<k$ and every $T>0$, with $q=\P(N(0,1)>T)$,
 \end{equation}
 \end{theorem}
 \begin{proof}
-\emph{Upper bound.} Let $B=A_1(k)$. For $x,y\in X$ we have $\norm{f(x)-f(y)}_2=\sqrt{2\pi}\,\E\max\{f(x),f(y)\}\le\sqrt{2\pi}B$. Fix $x_0\in X$ and put $g(x)=f(x)-f(x_0)$, so $\norm{g(x)}_2\le D:=\sqrt{2\pi}B$ for all $x$. Choose $x_1,\dots,x_n$ greedily: $x_j$ maximises the distance in $L^2$ from $g(x)$ to $\spn\{g(x_1),\dots,g(x_{j-1})\}$. Let $\eps_j$ be that maximum and $\eps=\eps_{n+1}$. The spans grow, so $\eps_1\ge\dots\ge\eps_n\ge\eps$. If $\eps>0$, Lemma~\ref{lem:sep} applies to $X_j=g(x_j)$, and
+\emph{Upper bound.} Let $B=A_1(k)$. For $x,y\in X$ we have
+\[
+\norm{f(x)-f(y)}_2=\sqrt{2\pi}\,\E\max\{f(x),f(y)\}\le\sqrt{2\pi}B .
+\]
+Fix $x_0\in X$ and put $g(x)=f(x)-f(x_0)$, so $\norm{g(x)}_2\le D:=\sqrt{2\pi}B$ for all $x$. Choose $x_1,\dots,x_n$ greedily: $x_j$ maximises the distance in $L^2$ from $g(x)$ to $\spn\{g(x_1),\dots,g(x_{j-1})\}$. Let $\eps_j$ be that maximum and $\eps=\eps_{n+1}$. The spans grow, so $\eps_1\ge\dots\ge\eps_n\ge\eps$. If $\eps>0$, Lemma~\ref{lem:sep} applies to $X_j=g(x_j)$, and
 \[
 B\ \ge\ \E\max_{0\le j\le n}f(x_j)=\E\max_{0\le j\le n}g(x_j)\ \ge\ \eps T\bigl(1-(1-q)^n\bigr)-\frac{\sqrt{2\pi}B\varphi(T)}{\sqrt{q(1-q)}} .
 \]
@@ -484,12 +498,14 @@ Several questions remain open.
 \item With noise, what is the largest $V_R(k)/V_1(k)$ as a function of $R$ and $\kappa$? It is at most $\min\{R,(1+o(1))\sst(\kappa)\}$. The prior of Section~\ref{sec:noise} does not attain $R$ for small $R$ when $\tau$ is large, because a single batch can average the noise away at the first level.
 \item What is the exact constant when $R$ is comparable to $\sst(k)$? Corollary~\ref{cor:phase} leaves a factor of~$2$.
 \item Which properties of a stationary covariance make the loss as small as in Table~\ref{tab:ord}?
-\item What replaces the round law under a prior on hyperparameters, where a bound must depend on how much is unknown?
+\item What replaces the round law under a prior on hyperparameters, where a bound must depend on how much is unknown? For information criteria the entropy of the parameter plays that role \citep{krause}.
 \end{enumerate}
 
-\paragraph{Reproducibility.} Code, results, tests and the Lean development are in the repository \texttt{untiojovial/BO\_IDEA\_CLAUDE} on GitHub.
+\paragraph{Reproducibility.} Code, results, tests and the Lean development are
+\ifdefined\anonymousversion provided as supplementary material.\else in the repository \texttt{untiojovial/BO\_IDEA\_CLAUDE} on GitHub.\fi
 
-\paragraph{Use of artificial intelligence.} An AI assistant (Claude, Anthropic) proposed the problem and the results, and wrote the proofs, the code, the Lean development and this draft, at the request of the author. The author is responsible for checking all of it before submission.
+\section*{Acknowledgments}
+\emph{Use of artificial intelligence.} An AI assistant (Claude, Anthropic) proposed the problem and the results, and wrote the proofs, the code, the Lean development and this draft, at the request of the author. The author is responsible for checking all of it before submission.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

@@ -4,22 +4,30 @@
 
 - [ ] **Entender y comprobar cada demostración.** Firmas el artículo y tendrás que defenderlo ante los revisores. El orden más útil es: Teorema 2, Lema 7, Lema 9, Teorema 10, Lema 13, Teorema 12.
 - [ ] **Que lo lea un experto** en probabilidad gaussiana o en optimización estocástica. El punto que más conviene atacar es la cota superior del Teorema 10, y después el Teorema 12, que es la demostración más larga y la más reciente.
-- [x] Buscar precedentes en zbMATH Open. Hecho en diciembre de 2026, sin encontrar ninguno (detalle en [`ORIGINALIDAD.md`](ORIGINALIDAD.md)).
-- [ ] **Buscar precedentes en MathSciNet**, con el acceso de una universidad: "adaptivity gap" con "Gaussian process", "value of adaptive information", "adaption" con "Gaussian measure" y "maximum".
-- [ ] **Leer el texto completo de Kadane, Wasilkowski y Woźniakowski (1988)**, sobre todo los ejemplos 1 y 2. Debería abrirse gratis en un navegador: <https://doi.org/10.1016/0885-064X(88)90010-6>.
-- [ ] **Leer las referencias** que solo están comprobadas por sus datos bibliográficos (lista en [`ORIGINALIDAD.md`](ORIGINALIDAD.md)).
-- [ ] **Revisar autoría y afiliación.** El nombre lo tomé de tus manuscritos anteriores. Falta la afiliación.
-- [ ] **Adaptar la declaración de uso de IA** a la política de la revista. La actual dice que la IA propuso el problema y escribió las demostraciones, el código y el borrador.
-- [ ] Quitar la frase de "Related work" que cuenta dónde se buscó, o actualizarla con MathSciNet.
-- [ ] Este repositorio ya es público, así que el borrador puede leerlo cualquiera. Decide si te conviene, y si la revista usa revisión anónima quita del artículo el enlace al repositorio.
+- [x] Buscar precedentes en zbMATH Open y en el texto completo de OpenAlex. Sin encontrar ninguno (detalle en [`ORIGINALIDAD.md`](ORIGINALIDAD.md)).
+- [x] Contrastar las referencias con su texto. Quedan tres que solo he podido ver por su reseña.
+- [ ] **MathSciNet.** Solo funciona con la cuenta de una universidad. Términos: "adaptivity gap" con "Gaussian process", "value of adaptive information", "adaption" con "Gaussian measure" y "maximum".
+- [ ] **Kadane, Wasilkowski y Woźniakowski (1988).** Conviene hojearlo: <https://doi.org/10.1016/0885-064X(88)90010-6>. El artículo ya no depende de él.
+- [ ] **Afiliación y ORCID.** La revista exige el ORCID. El nombre lo tomé de tus manuscritos anteriores.
 
-## Revista
+## Revista: *Mathematics of Operations Research*
 
-1. **Mathematics of Operations Research.** Primera opción: el resultado trata del valor de decidir por etapas y es matemática con demostraciones completas.
-2. **SIAM/ASA Journal on Uncertainty Quantification.** Si se quiere dar más peso a los procesos gaussianos.
-3. **Journal of Machine Learning Research.** Si se amplía la parte experimental.
+El resultado trata del valor de decidir por etapas y es matemática con demostraciones completas. Alternativas: *SIAM/ASA Journal on Uncertainty Quantification* y *Journal of Machine Learning Research*.
 
-Comprueba en el JCR el cuartil vigente de cada una en su categoría. No lo he verificado.
+- **Cuartil.** En SCImago (SJR 2025) es Q1. El cuartil del JCR no lo he podido confirmar; su factor de impacto de 2025 es 1,5. Si necesitas Q1 en el JCR, compruébalo antes de enviar.
+- **Doble ciego** desde enero de 2026. Se permiten los preprints, así que el repositorio puede seguir siendo público.
+- **Formato:** PDF, letra de 11 puntos, interlineado 1,5 y márgenes de una pulgada.
+- **IA:** las revistas de INFORMS la permiten si se declara en los agradecimientos, con la herramienta y para qué se usó. Los autores responden de todo el contenido y enviar equivale a declarar que lo han revisado. **Por eso el primer punto de esta lista no se puede saltar.**
+
+Qué enviar, ya preparado:
+
+| Fichero | Contenido |
+|---|---|
+| [`paper/submission/manuscript.pdf`](../paper/submission/manuscript.pdf) | Artículo sin autor ni enlace al repositorio, en el formato de la revista |
+| [`paper/submission/supplement.zip`](../paper/submission/supplement.zip) | Código, resultados, tests y Lean, sin datos que identifiquen |
+| [`docs/carta_al_editor.md`](carta_al_editor.md) | Carta de presentación, en inglés |
+
+Se regeneran con `paper/make_submission.sh`, que falla si encuentra tu nombre o el del repositorio.
 
 ## Objeciones probables
 
