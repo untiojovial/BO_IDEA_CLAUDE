@@ -6,7 +6,7 @@
 - [x] **Resumen** de 146 palabras y sin fórmulas (el máximo es 150).
 - [x] **Bibliografía** numerada, con el estilo `amsplain` y citas del tipo "Garnett [5]".
 - [x] **Afiliación y ORCID.** Investigador independiente, Zaragoza, 0009-0007-0303-8839. Están en la versión firmada y en la carta, no en la anónima.
-- [x] **Declaración de IA** en su propio apartado, al final del artículo.
+- [x] **Declaración de IA** en su propio apartado, al final del artículo, con el uso real y las instrucciones generales que recibió.
 - [ ] **Versión del modelo de IA.** La revista pide indicarla. Se añade en `\aitool`, en `paper/main.tex`.
 - [ ] **Lectura por un experto** en probabilidad gaussiana (recomendable). Lo que más conviene atacar es la cota superior del Teorema 10 y, después, el Teorema 12.
 - [x] Buscar precedentes en zbMATH Open y en el texto completo de OpenAlex. Sin encontrar ninguno (detalle en [`ORIGINALIDAD.md`](ORIGINALIDAD.md)).
@@ -21,7 +21,8 @@ El resultado trata del valor de decidir por etapas y es matemática con demostra
 - **Cuartil.** En SCImago (SJR 2025) es Q1. El cuartil del JCR no lo he podido confirmar; su factor de impacto de 2025 es 1,5. Si necesitas Q1 en el JCR, compruébalo antes de enviar.
 - **Doble ciego** desde enero de 2026. Se permiten los preprints, así que el repositorio puede seguir siendo público.
 - **Formato:** PDF, letra de 11 puntos, interlineado 1,5, márgenes de una pulgada y un máximo de 40 páginas sin contar referencias. El manuscrito tiene 21 en total.
-- **IA:** se permite si se declara en un apartado propio, con el uso que se le dio y el modelo. No puede figurar como autora. Los autores responden de todo el contenido.
+- **IA:** se permite si se declara en un apartado propio, con el uso que se le dio, el modelo y, si intervino en el desarrollo matemático, un resumen de las instrucciones. No puede figurar como autora. Enviar el artículo equivale a declarar que los autores han revisado, verificado y editado lo que generó la IA.
+- **Sin comprobar en la fuente:** la web de la revista no admite acceso automático y estas normas las he leído a través de un buscador. Falta confirmar si el primer envío exige la plantilla `MOR-template.tex`: <https://pubsonline.informs.org/page/moor/submission-guidelines>.
 
 Qué enviar, ya preparado:
 
