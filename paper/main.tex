@@ -3,12 +3,12 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype}
 \ifdefined\anonymousversion
-\usepackage[margin=1in]{geometry}\usepackage{setspace}\onehalfspacing
+\usepackage[letterpaper,margin=1in]{geometry}\usepackage{setspace}\onehalfspacing
 \else
 \usepackage[margin=2.7cm]{geometry}
 \fi
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,enumitem}
-\usepackage[round]{natbib}
+\usepackage[numbers,square,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -27,15 +27,17 @@
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\sst}{s_*}
+% The journal asks for the model as well: complete this before submission.
+\providecommand{\aitool}{Claude Code (Anthropic)}
 \DeclareMathOperator{\spn}{span}
-\setlength{\emergencystretch}{2em}
+\setlength{\emergencystretch}{4em}
 \setlength{\belowcaptionskip}{5pt}
 
 \title{What is a round of adaptivity worth?\\ Sharp laws for Gaussian process optimization}
 \ifdefined\anonymousversion
 \author{}\date{}
 \else
-\author{Eduardo P\'erez Gonz\'alez}
+\author{Eduardo P\'erez Gonz\'alez\\[2pt] \normalsize Independent researcher, Zaragoza, Spain\\ \normalsize ORCID: \href{https://orcid.org/0009-0007-0303-8839}{0009-0007-0303-8839}}
 \date{Draft of 24 December 2026}
 \fi
 
@@ -43,7 +45,7 @@
 \maketitle
 
 \begin{abstract}
-Evaluating points in parallel saves time but gives up the chance to react to what has been seen. We determine the largest possible loss when the unknown function has a Gaussian process prior with constant mean and known covariance. Let $V_R(k)$ be the best expected value of a recommendation made after $k$ evaluations organised in $R$ rounds. We prove that $V_R(k)/R$ is non-increasing in $R$ for every such prior and every noise level, so cutting $R$ rounds to $r$ keeps at least the fraction $r/R$ of the value, and that this factor cannot be improved. The proof is constructive. Any policy can be run with $R-r$ of its rounds replaced by samples from its own posterior, and the value of the result is exactly the sum of the contributions of the rounds that remain real. For noise-free evaluations, the largest ratio between fully adaptive and one-round values is $(1+o(1))\sqrt{k/(2\ln k)}$. If evaluations have noise of variance $\tau^2$ and the prior variances are at most one, $k$ is replaced by $\kappa=k/(1+\tau^2)$, and the ratio is bounded when $\kappa$ is. The hypotheses matter: with a non-constant mean, or with one unknown hyperparameter, a second round can be worth arbitrarily more than the first at a fixed budget. In simulations with ordinary kernels, a standard batch heuristic loses far less than the worst case. The identity behind the first law, given independent innovations, is verified in Lean~4.
+Evaluating points in parallel saves time but gives up the chance to react to earlier results. We determine the largest possible loss when the unknown function has a Gaussian process prior with constant mean and known covariance. The value per round of evaluations never increases with the number of rounds, for every such prior and every noise level. So halving the rounds keeps at least half of the value, and this guarantee cannot be improved. The proof is constructive: any round can be replaced by samples from the posterior, and the value lost is exactly what that round contributed. Without noise, the largest ratio between fully sequential and single-batch values is asymptotically the square root of the ratio of the budget to twice its logarithm. Noise acts as an explicit discount on the budget. With a nonconstant mean, or one unknown hyperparameter, no such bound exists.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Bayesian optimization, adaptivity gap, batch evaluation, Gaussian processes, sequential design, value of information.
@@ -504,9 +506,10 @@ Several questions remain open.
 \paragraph{Reproducibility.} Code, results, tests and the Lean development are
 \ifdefined\anonymousversion provided as supplementary material.\else in the repository \texttt{untiojovial/BO\_IDEA\_CLAUDE} on GitHub.\fi
 
-\section*{Acknowledgments}
-\emph{Use of artificial intelligence.} An AI assistant (Claude, Anthropic) proposed the problem and the results, and wrote the proofs, the code, the Lean development and this draft, at the request of the author. The author is responsible for checking all of it before submission.
+\section*{Use of artificial intelligence}
+The author used \aitool{} to suggest the research question and ideas, to develop the results, to draft the proofs and the text, and to write the code and the Lean development. The author has reviewed the theorems and takes full responsibility for the content of the article.
 
-\bibliographystyle{plainnat}
+\sloppy
+\bibliographystyle{amsplain-nat}
 \bibliography{references}
 \end{document}

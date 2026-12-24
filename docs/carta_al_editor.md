@@ -12,10 +12,12 @@ Expensive functions are often evaluated in batches, which saves time but gives u
 
 Jiang, Chai, González and Garnett (2020) asked for explicit bounds of this kind. The results concern the value of sequential decisions under uncertainty, and we believe they suit the scope of the journal.
 
-An AI assistant (Claude, Anthropic) proposed the problem and the results and wrote the proofs, the code and the draft. This is stated in the acknowledgments. [CONFIRM BEFORE SENDING: I have checked all the proofs and take full responsibility for the content.]
+I used Claude Code (Anthropic) to suggest the research question and ideas, to develop the results, to draft the proofs and the text, and to write the code and the Lean development. The manuscript states this. I have reviewed the theorems and take full responsibility for the content.
 
-The manuscript is not under consideration elsewhere. [CONFIRM BEFORE SENDING.] A preprint and the code are public. The submitted files are anonymised.
+The manuscript is not under consideration elsewhere. A preprint and the code are public. The submitted files are anonymised.
 
 Sincerely,
 
-[NAME, AFFILIATION, ORCID]
+Eduardo Pérez González  
+Independent researcher, Zaragoza, Spain  
+ORCID: [0009-0007-0303-8839](https://orcid.org/0009-0007-0303-8839)
