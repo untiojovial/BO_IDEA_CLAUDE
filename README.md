@@ -64,4 +64,4 @@ cd lean && lake exe cache get && lake build
 - `src/roundlaw/`: simulador, priors y cotas.
 - `experiments/`, `results/`, `tests/`: experimentos, sus salidas y las comprobaciones.
 - `lean/`: verificación formal.
-- `docs/`: originalidad y lista de tareas antes de enviar.
+- `docs/`: originalidad, lista de tareas y guía de envío.

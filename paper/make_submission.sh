@@ -15,6 +15,7 @@ if grep -a "undefined\|ATTENTION: The" "$tmp/informs.log"; then echo "check the 
 cp "$tmp/informs.pdf" submission/manuscript.pdf
 cd ..
 git ls-files src experiments results tests lean pyproject.toml | zip -q -X "$tmp/supplement.zip" -@
+cp paper/supplement_README.md "$tmp/README.md" && zip -q -X -j "$tmp/supplement.zip" "$tmp/README.md"
 cp "$tmp/supplement.zip" paper/submission/supplement.zip
 # Neither file may name the author or the repository.
 unzip -q paper/submission/supplement.zip -d "$tmp/check"

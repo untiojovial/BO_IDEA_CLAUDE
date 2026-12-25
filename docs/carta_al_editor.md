@@ -8,13 +8,13 @@ Expensive functions are often evaluated in batches, which saves time but gives u
 
 - The value per round never increases with the number of rounds, so reducing R rounds to r keeps at least the fraction r/R of the value. This factor cannot be improved.
 - For noise-free evaluations, the largest ratio between fully sequential and single-batch values is asymptotically the square root of k/(2 ln k), where k is the number of evaluations. With noise of variance τ², and prior variances at most one, k is replaced by k/(1+τ²).
-- With a non-constant prior mean, or with one unknown hyperparameter, no such bound exists.
+- With a nonconstant prior mean, or with one unknown hyperparameter, no such bound exists.
 
-Jiang, Chai, González and Garnett (2020) asked for explicit bounds of this kind. The results concern the value of sequential decisions under uncertainty, and we believe they suit the scope of the journal.
+Jiang, Chai, González and Garnett (2020) asked for explicit bounds of this kind. The results concern the value of sequential decisions under uncertainty, and I believe they suit the scope of the journal.
 
-I used Claude Code (Anthropic) to suggest the research question and ideas, to develop the results, to draft the proofs and the text, and to write the code and the Lean development. The manuscript states this. I have reviewed the theorems and take full responsibility for the content.
+I used Claude Code (Anthropic) to suggest the research question and ideas, to develop the results, to draft the proofs and the text, and to write the code and the Lean development. I also used ChatGPT (OpenAI) to review the manuscript. The manuscript states all this. I have reviewed it, including the proofs, and take full responsibility for its content.
 
-The manuscript is not under consideration elsewhere. A preprint and the code are public. The submitted files are anonymised.
+The manuscript is not under consideration elsewhere. A preprint and the code are public. The submitted files are anonymized.
 
 Sincerely,
 

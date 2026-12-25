@@ -13,3 +13,4 @@ paper/*.blg
 paper/*.toc
 # Built with the journal template, which may not be used to distribute papers.
 paper/submission/manuscript.pdf
+paper/submission/cover_letter.pdf

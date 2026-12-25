@@ -9,7 +9,8 @@
 - [x] **Afiliación y ORCID.** Investigador independiente, Zaragoza, 0009-0007-0303-8839. Están en la versión firmada y en la carta, no en la anónima.
 - [x] **Plantilla oficial** de la revista (versión del 26 de febrero de 2026).
 - [x] **Declaración de IA** en su propio apartado, con el uso real, las instrucciones generales que recibió y la versión del modelo. La versión solo consta en el PDF que se envía.
-- [ ] **Leer los cambios de la tabla de abajo.** Son aclaraciones, pero tocan los enunciados y las demostraciones que ya se habían revisado.
+- [x] **Cambios de la tabla de abajo** revisados, según confirma el autor el 25 de diciembre de 2026.
+- [x] **Segunda IA.** El manuscrito lo revisó también ChatGPT, y así consta en la declaración.
 - [x] Buscar precedentes en zbMATH Open y en el texto completo de OpenAlex. Sin encontrar ninguno (detalle en [`ORIGINALIDAD.md`](ORIGINALIDAD.md)).
 - [x] Contrastar las referencias con su texto. Quedan tres que solo he podido ver por su reseña.
 - [ ] **MathSciNet.** Solo funciona con la cuenta de una universidad. Términos: "adaptivity gap" con "Gaussian process", "value of adaptive information", "adaption" con "Gaussian measure" y "maximum".
@@ -46,15 +47,7 @@ El resultado trata del valor de decidir por etapas y es matemática con demostra
 - **IA:** se permite si se declara en un apartado propio, con el uso que se le dio, el modelo y, si intervino en el desarrollo matemático, un resumen de las instrucciones. No puede figurar como autora. Enviar el artículo equivale a declarar que los autores han revisado, verificado y editado lo que generó la IA.
 - **Revisores.** Quien ya ha leído el artículo no debe proponerse como revisor. El agradecimiento se añade tras la aceptación y con su permiso, porque la revisión es anónima.
 
-Qué enviar, ya preparado:
-
-| Fichero | Contenido |
-|---|---|
-| `paper/submission/manuscript.pdf` | Artículo sin autor ni enlace al repositorio, en el formato de la revista. **No está en GitHub:** la plantilla no se puede usar para difundir artículos |
-| [`paper/submission/supplement.zip`](../paper/submission/supplement.zip) | Código, resultados, tests y Lean, sin datos que identifiquen |
-| [`docs/carta_al_editor.md`](carta_al_editor.md) | Carta de presentación, en inglés |
-
-Se regeneran con `AI_MODEL='…' paper/make_submission.sh CARPETA_DE_LA_PLANTILLA`, que falla si encuentra tu nombre o el del repositorio.
+Qué enviar y qué poner en cada campo: [`COMO_ENVIAR.md`](COMO_ENVIAR.md). Los ficheros se regeneran con `AI_MODEL='…' paper/make_submission.sh CARPETA_DE_LA_PLANTILLA`, que falla si encuentra tu nombre o el del repositorio.
 
 ## Objeciones probables
 

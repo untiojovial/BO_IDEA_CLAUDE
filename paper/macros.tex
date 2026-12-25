@@ -13,5 +13,6 @@
 \DeclareMathOperator{\spn}{span}
 % The journal asks for the model as well: make_submission.sh takes it from AI_MODEL.
 \providecommand{\aitool}{Claude Code (Anthropic)}
+\providecommand{\aireviewer}{ChatGPT (OpenAI)}
 \newcommand{\paperabstract}{%
 Evaluating points in parallel saves time but gives up the chance to react to earlier results. We determine the largest possible loss when the unknown function has a Gaussian process prior on a finite domain, with constant mean and known covariance. The value per round never increases with the number of rounds, for every such prior and noise level. So halving the rounds keeps at least half of the value, and this cannot be improved. The proof is constructive: the feedback of any round can be replaced by samples from the posterior, and the value lost is exactly that round's contribution. Without noise, the largest ratio between fully sequential and single-batch values is asymptotically the square root of the ratio of the budget to twice its logarithm. Noise acts as a discount on the budget. With a nonconstant mean, or one unknown hyperparameter, no such bound exists.}
