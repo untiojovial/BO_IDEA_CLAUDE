@@ -1,7 +1,7 @@
 # ¿Cuánto vale una ronda de adaptación?
 
 Artículo: **"What is a round of adaptivity worth? Sharp laws for Gaussian process optimization"**
-([`paper/main.pdf`](paper/main.pdf), 18 páginas, en inglés, con todas las demostraciones). La versión anónima para la revista está en [`paper/submission/`](paper/submission/).
+([`paper/main.pdf`](paper/main.pdf), 18 páginas, en inglés, con todas las demostraciones). La versión anónima para la revista se genera con [`paper/make_submission.sh`](paper/make_submission.sh).
 
 ## La pregunta
 
@@ -11,23 +11,24 @@ Jiang, Chai, González y Garnett (ICML 2020) aproximan la política secuencial �
 
 ## Resultados
 
-`V_R(k)` es el mejor valor esperado con `k` evaluaciones en `R` rondas. Los teoremas suponen media constante y covarianza conocida.
+`V_R(k)` es el mejor valor esperado con `k` evaluaciones en `R` rondas. Los teoremas suponen un dominio finito, media constante y covarianza conocida.
 
 | Resultado | Enunciado | Estado |
 |---|---|---|
-| Ley de las rondas (Teorema 2) | `V_r(k) ≥ (r/R)·V_R(k)`, con cualquier covarianza y cualquier ruido | Demostrado. Núcleo verificado en Lean 4 |
-| La ley no se puede mejorar (Teorema 8) | El peor caso de `V_R/V_r` tiende a `R/r` | Demostrado |
-| Valor total de adaptarse (Teorema 10) | Sin ruido, el peor caso de `V_k/V_1` es `(1+o(1))·√(k/(2 ln k))` | Demostrado |
-| Lo mismo con ruido (Teorema 12) | Con ruido de varianza `τ²` y varianzas a priori de 1 como mucho, vale la misma fórmula con `κ = k/(1+τ²)` en lugar de `k`. Si `κ` está acotado, la ventaja también | Demostrado |
-| Rondas y presupuesto a la vez (Corolario 11) | Cotas uniformes en `R`, separadas por un factor 2 como mucho en el límite | Demostrado |
-| Dónde deja de valer (Proposiciones 14 y 15) | Con media no constante o un hiperparámetro desconocido no hay cota posible | Demostrado |
+| Ley de las rondas (Teorema 1) | `V_r(k) ≥ (r/R)·V_R(k)`, con cualquier covarianza y cualquier ruido | Demostrado. Núcleo verificado en Lean 4 |
+| La ley no se puede mejorar (Teorema 2) | El peor caso de `V_R/V_r` tiende a `R/r` | Demostrado |
+| Valor total de adaptarse (Teorema 3) | Sin ruido, el peor caso de `V_k/V_1` es `(1+o(1))·√(k/(2 ln k))` | Demostrado |
+| Lo mismo con ruido (Teorema 4) | Con ruido de varianza `τ²` y varianzas a priori de 1 como mucho, vale la misma fórmula con `κ = k/(1+τ²)` en lugar de `k`. Si `κ` está acotado, la ventaja también | Demostrado |
+| Rondas y presupuesto a la vez (Corolario 4) | Cotas uniformes en `R`, separadas por un factor 2 como mucho en el límite | Demostrado |
+| Dónde deja de valer (Proposiciones 1 y 2) | Con media no constante o un hiperparámetro desconocido no hay cota posible | Demostrado |
 
-La idea central: una política de `R` rondas se puede ejecutar con solo `r` rondas reales si las demás se sustituyen por muestras de su propia distribución a posteriori. El valor de la política resultante es **exactamente** la suma de lo que aportaban las rondas que siguen siendo reales.
+La idea central: una política de `R` rondas se puede ejecutar con solo `r` rondas reales si en las demás el resultado se sustituye por una muestra de su propia distribución a posteriori. Se ahorran rondas, no necesariamente evaluaciones. El valor de la política resultante es **exactamente** la suma de lo que aportaban las rondas que siguen siendo reales.
 
 ## Lo que no se afirma
 
-- Las demostraciones no las ha revisado ningún experto humano.
-- En Lean está la identidad del Teorema 2 dadas innovaciones independientes. El Lema 1 (que las innovaciones gaussianas lo son) y las secciones 4 a 7 no están formalizados.
+- Las demostraciones las han leído el autor y un experto. Todavía no han pasado una revisión por pares.
+- No se afirma nada para dominios infinitos, aunque las cotas no dependen del tamaño del dominio.
+- En Lean está la identidad del Teorema 1 dadas innovaciones independientes. El Lema 1 (que las innovaciones gaussianas lo son) y las secciones 4 a 7 no están formalizados.
 - La cota superior explícita converge despacio: con `k = 10⁶` es unas 3 veces `√(k/(2 ln k))`.
 - El peor caso no es el habitual. Con kernels corrientes y `k = 16`, un solo lote elegido con la heurística habitual conserva entre el 71 % y el 95 % del valor de la misma regla ejecutada en secuencia, sin ruido. En los cuatro casos que repetí con ruido, entre el 68 % y el 76 %.
 - La novedad se ha buscado en arXiv, OpenAlex (también en texto completo), zbMATH Open y la web. **Falta MathSciNet.** Ver [`docs/ORIGINALIDAD.md`](docs/ORIGINALIDAD.md).

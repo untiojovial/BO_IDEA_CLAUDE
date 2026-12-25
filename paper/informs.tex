@@ -1,0 +1,53 @@
+% Version for Mathematics of Operations Research, double-anonymous.
+% It needs the journal's template (informs4.cls, eqndefns-left.sty), which may not be redistributed:
+% https://pubsonline.informs.org/page/moor/submission-guidelines
+% Build it with make_submission.sh. Neither the template nor the resulting PDF belongs in this repository.
+\documentclass[moor,dblanonrev]{informs4}
+\usepackage{eqndefns-left}
+\RequirePackage{tgtermes}
+\RequirePackage{newtxtext}
+\RequirePackage{newtxmath}
+\RequirePackage{bm}
+\RequirePackage{endnotes}
+\OneAndAHalfSpacedXII
+
+\usepackage{booktabs}
+\usepackage[sort&compress]{natbib}
+ \bibpunct[, ]{[}{]}{,}{n}{}{,}%
+ \def\bibfont{\small}%
+ \def\bibsep{\smallskipamount}%
+ \def\bibhang{24pt}%
+ \def\newblock{\ }%
+ \def\BIBand{and}%
+
+\EquationsNumberedThrough
+\TheoremsNumberedThrough
+\ECRepeatTheorems
+\MANUSCRIPTNO{}
+
+% The class expects \begin{proof}{Proof}...\Halmos\end{proof}. The shared text uses the amsthm form.
+\newif\ifproofclosed
+\let\classproof\proof \let\endclassproof\endproof
+\renewenvironment{proof}[1][Proof]%
+  {\global\proofclosedfalse\classproof{#1.}}%
+  {\ifproofclosed\else\Halmos\fi\endclassproof}
+\newcommand{\qedhere}{\Halmos\global\proofclosedtrue}
+\newcommand{\tabbox}[2]{\TABLE{#1}{#2}{}}
+\newcommand{\figbox}[2]{\FIGURE{#1}{#2}{}}
+\newcommand{\repro}{provided as supplementary material.}
+\input{macros}
+
+\begin{document}
+\RUNAUTHOR{}
+\RUNTITLE{What Is a Round of Adaptivity Worth?}
+\TITLE{What Is a Round of Adaptivity Worth? Sharp Laws for Gaussian Process Optimization}
+\ARTICLEAUTHORS{}
+\ABSTRACT{\paperabstract}
+\KEYWORDS{Bayesian optimization, adaptivity gap, batch evaluation, Gaussian processes, sequential design, value of information}
+\maketitle
+
+\input{body}
+
+\bibliographystyle{amsplain-nat}
+\bibliography{references}
+\end{document}
