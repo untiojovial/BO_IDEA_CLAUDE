@@ -1,6 +1,6 @@
 # Cómo enviarlo a *Mathematics of Operations Research*
 
-Se envía desde <https://pubsonline.informs.org/page/moor/submission-guidelines>, que enlaza con el formulario (ScholarOne). Necesitas una cuenta con tu ORCID.
+Se envía en el formulario de la revista (ScholarOne): <https://mc.manuscriptcentral.com/mathor>. Las normas están en <https://pubsonline.informs.org/page/moor/submission-guidelines>. Necesitas una cuenta con tu ORCID.
 
 ## Ficheros
 
@@ -10,7 +10,7 @@ Se envía desde <https://pubsonline.informs.org/page/moor/submission-guidelines>
 | `supplement.zip` | Material suplementario. Es anónimo |
 | `cover_letter.pdf` | Carta. Lleva tu nombre: súbela solo como carta, nunca como material para revisores |
 
-`manuscript.pdf` y `cover_letter.pdf` no están en GitHub. Se envían aparte.
+La carta y el suplemento están en [`paper/submission/`](../paper/submission). `manuscript.pdf` no está en GitHub, porque la plantilla de la revista prohíbe usarla para distribuir artículos en internet. Se envía aparte.
 
 ## Datos para copiar
 
