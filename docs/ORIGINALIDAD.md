@@ -1,6 +1,6 @@
 # Originalidad
 
-Fecha de la búsqueda: diciembre de 2026. Fuentes: arXiv, OpenAlex (también en texto completo), zbMATH Open (por su API) y búsqueda web general.
+Última búsqueda: 31 de diciembre de 2026. Fuentes: arXiv, OpenAlex (también en texto completo), zbMATH Open (por su API) y búsqueda web general.
 
 **Resultado:** no he encontrado ningún trabajo con la ley de las rondas, su optimalidad, la constante `√(k/(2 ln k))` ni su versión con ruido.
 **Alcance:** no haber encontrado un precedente no demuestra que no exista. Falta MathSciNet, que requiere una suscripción institucional.
@@ -24,6 +24,27 @@ Para compensar la falta de MathSciNet se buscó dentro del texto de los artícul
 - `"adaptive information"` con `"Gaussian measure"` y `maximum` (16).
 
 De cada consulta se miraron los títulos de los 40 primeros resultados, y los resúmenes de los que parecían próximos. Ninguno contiene los teoremas. Los más cercanos tratan recompensas submodulares, cajas independientes (*Pandora's box*) o identificación de hipótesis.
+
+## Actualización del 31 de diciembre de 2026
+
+- **arXiv:** 12 consultas. `"adaptivity gap"` con `Gaussian` en el resumen, o con `"Gaussian process"` en cualquier campo, da 0 resultados. Con `"Bayesian optimization"` da 2: el de búsqueda activa de 2018, ya citado, y otro que solo coincide en las palabras.
+- **OpenAlex:** 8 consultas, y los trabajos desde 2024 que citan a Jiang y otros 2020 (22), a Jiang y otros 2018 (3) y a Desautels y otros 2014 (60 de 83). Se miraron los títulos.
+- **zbMATH Open:** 9 consultas. `"adaptivity gap"` de 2025 y 2026 da 9 resultados, todos de problemas discretos.
+
+Ninguno contiene los teoremas. Los nuevos más próximos:
+
+| Trabajo | Qué hace | Diferencia | Leído |
+|---|---|---|---|
+| Krieg, Novak, Ullrich 2026 ([2610.33733](https://arxiv.org/abs/2610.33733)) | La ventaja de adaptarse en problemas lineales sobre conjuntos convexos está acotada por un factor de orden `n` | Peor caso y problemas lineales; aquí valor medio y un máximo | Resumen e introducción |
+| Tao 2026 ([2611.28252](https://arxiv.org/abs/2611.28252)) | Valor minimax de adaptarse a los resultados al estimar una media de Bernoulli | Otro modelo y otro criterio | Resumen e introducción |
+| Dughmi y otros 2026 ([2609.04059](https://arxiv.org/abs/2609.04059)) | Caja de Pandora por lotes | Cajas independientes con coste | Resumen e introducción |
+| De Azevedo, Hennebelle 2026 ([2611.39973](https://arxiv.org/abs/2611.39973)) | Brecha en maximización de influencia | Grafos | Resumen |
+| Hadad 2026 ([Zenodo](https://doi.org/10.5281/zenodo.25530699)) | Cinco lecturas adaptativas frente a ocho fijas en un contraste gaussiano concreto | Un ejemplo de contraste de hipótesis, no de optimización | Resumen |
+
+En el repositorio de la Universidad de Columbia aparecieron dos informes que no se habían visto. Ninguno trata cocientes de valor ni recompensas que sean un máximo:
+
+- Traub, Wasilkowski y Woźniakowski 1984, *When Is Nonadaptive Information as Powerful as Adaptive Information?* ([PDF](https://academiccommons.columbia.edu/doi/10.7916/D8NV9S9H/download)). Repasa cuándo ayuda adaptarse. En caso medio solo trata problemas lineales, también con error estocástico, y ahí no ayuda. Leídos los pasajes sobre caso medio y problemas no lineales.
+- Kadane y Wasilkowski 1983, *Average Case ε-Complexity in Computer Science: A Bayesian View* ([PDF](https://academiccommons.columbia.edu/doi/10.7916/D8959RGB/download)). Relaciona la información adaptativa con los experimentos secuenciales; en análisis factorial, lo secuencial no mejora. Leídos el resumen y los pasajes sobre diseño secuencial.
 
 ## Trabajos más cercanos
 

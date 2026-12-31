@@ -3,14 +3,15 @@
 ## Pendientes
 
 - [x] **Revisión de los teoremas por el autor.** Confirmada el 24 de diciembre de 2026.
-- [x] **Lectura por un experto.** Confirmada por el autor el 25 de diciembre de 2026. Leyó la versión anterior a los cambios de la tabla de abajo.
+- [ ] **Leer los cambios del 31 de diciembre** (tabla de abajo). El artículo declara que has revisado las demostraciones, y la del Lema 4 es nueva.
+- [ ] **Lectura por un experto humano.** No consta. La revisión del 25 de diciembre la hizo otra IA. No es obligatoria para enviar, pero sí recomendable: ver qué mirar en [`AUDITORIA_FINAL_MOR.md`](../AUDITORIA_FINAL_MOR.md).
 - [x] **Resumen** de 147 palabras y sin fórmulas (el máximo es 150).
 - [x] **Bibliografía** numerada, con el estilo `amsplain` y citas del tipo "Garnett [5]".
 - [x] **Afiliación y ORCID.** Investigador independiente, Zaragoza, 0009-0007-0303-8839. Están en la versión firmada y en la carta, no en la anónima.
 - [x] **Plantilla oficial** de la revista (versión del 26 de febrero de 2026).
 - [x] **Declaración de IA** en su propio apartado, con el uso real, las instrucciones generales que recibió y la versión del modelo. La versión solo consta en el PDF que se envía.
 - [x] **Cambios de la tabla de abajo** revisados, según confirma el autor el 25 de diciembre de 2026.
-- [x] **Segunda IA.** El manuscrito lo revisó también ChatGPT, y así consta en la declaración.
+- [ ] **Segunda IA.** La declaración dice que ChatGPT revisó el manuscrito. Confirma que fue esa y, si la sabes, la versión.
 - [x] Buscar precedentes en zbMATH Open y en el texto completo de OpenAlex. Sin encontrar ninguno (detalle en [`ORIGINALIDAD.md`](ORIGINALIDAD.md)).
 - [x] Contrastar las referencias con su texto. Quedan tres que solo he podido ver por su reseña.
 - [ ] **MathSciNet.** Solo funciona con la cuenta de una universidad. Términos: "adaptivity gap" con "Gaussian process", "value of adaptive information", "adaption" con "Gaussian measure" y "maximum".
@@ -37,13 +38,25 @@ La plantilla numera por separado teoremas, lemas, corolarios y proposiciones. Lo
 | Teorema 4 | Se escribe qué significa "uniforme en el ruido" y de qué dependen los errores. Se explica por qué la información auxiliar no cambia el valor |
 | Sección 9 | El ejemplo del movimiento browniano queda fuera de los teoremas y se presenta así |
 
+## Cambios del 31 de diciembre
+
+| Dónde | Qué ha cambiado |
+|---|---|
+| Lema 4 | Demostración nueva y más corta, con la misma constante. Verificada en Lean |
+| Sección 2 | Los óptimos se alcanzan. Las variables de relleno son nuevas en cada ronda, y así entran las covarianzas singulares |
+| Lema 1 | El pasado incluye esas variables |
+| Teorema 2 | Se cuenta el valor 0 entre las variables de la última ronda |
+| Ecuación (7) y Teorema 4(a) | Casos 0/0 cuando no hay ruido. El ruido se indexa por tiempo, y se dice por qué se puede aplicar el Lema 1 |
+| Teorema 4(b) | Se define la palabra de los puntos coordenados |
+| Sección 8 | Qué está formalizado en Lean y qué no |
+
 ## Revista: *Mathematics of Operations Research*
 
 El resultado trata del valor de decidir por etapas y es matemática con demostraciones completas. Alternativas: *SIAM/ASA Journal on Uncertainty Quantification* y *Journal of Machine Learning Research*.
 
 - **Cuartil.** En SCImago (SJR 2025) es Q1. El cuartil del JCR no lo he podido confirmar; su factor de impacto de 2025 es 1,5. Si necesitas Q1 en el JCR, compruébalo antes de enviar.
 - **Doble ciego** desde enero de 2026. Se permiten los preprints, así que el repositorio puede seguir siendo público.
-- **Formato:** el de la plantilla oficial, con un máximo de 40 páginas sin contar referencias. El manuscrito tiene 23 en total.
+- **Formato:** el de la plantilla oficial, con un máximo de 40 páginas sin contar referencias. El manuscrito tiene 24 en total.
 - **IA:** se permite si se declara en un apartado propio, con el uso que se le dio, el modelo y, si intervino en el desarrollo matemático, un resumen de las instrucciones. No puede figurar como autora. Enviar el artículo equivale a declarar que los autores han revisado, verificado y editado lo que generó la IA.
 - **Revisores.** Quien ya ha leído el artículo no debe proponerse como revisor. El agradecimiento se añade tras la aceptación y con su permiso, porque la revisión es anónima.
 
@@ -62,4 +75,4 @@ Qué enviar y qué poner en cada campo: [`COMO_ENVIAR.md`](COMO_ENVIAR.md). Los 
 
 - Hallar la ley conjunta en rondas y ruido. El Teorema 4 resuelve la brecha total con ruido, pero no cuánto vale cada ronda.
 - Cerrar el factor 2 del Corolario 4 cuando `R` es comparable a `√(k/(2 ln k))`.
-- Formalizar en Lean el Lema 1, que completaría la verificación del Teorema 1.
+- Formalizar en Lean la parte gaussiana del Lema 1, que completaría la verificación del Teorema 1.

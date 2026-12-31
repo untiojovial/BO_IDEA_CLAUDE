@@ -34,7 +34,7 @@ Let $\cQ$ and $\cA$ be finite sets, and let $(Y_q)_{q\in\cQ}$ and $(f_a)_{a\in\c
 \item \emph{Other linear payoffs:} $f_a$ may be an average of $f$ over contexts, the reward of a whole policy, or a portfolio.
 \end{itemize}
 
-An \emph{$R$-round policy with budget $k$} chooses sets $S_1,\dots,S_R\subset\cQ$ with $\sum_t|S_t|\le k$. The set $S_t$ may depend on the observations of rounds $1,\dots,t-1$ and on private randomness $U$. After round $R$ the policy chooses $a\in\cA$ from everything it has seen. Its value is $V(\pi)=\E f_a$, and $V_R(k)=\sup_\pi V(\pi)$. In noise-free optimization we also consider policies whose final choice must be an evaluated point, and write $A_R(k)$ for their best value. Thus $A_1(k)=\max_{|S|\le k}\E\max_{x\in S}f(x)$ and $A_R(k)\le V_R(k)$. All values are measured from the prior mean, which is zero. Making the evaluations of a round one after the other loses nothing, so for $V_k(k)$ we may assume one evaluation per round.
+An \emph{$R$-round policy with budget $k$} chooses sets $S_1,\dots,S_R\subset\cQ$ with $\sum_t|S_t|\le k$. The set $S_t$ may depend on the observations of rounds $1,\dots,t-1$ and on private randomness $U$. After round $R$ the policy chooses $a\in\cA$ from everything it has seen. Its value is $V(\pi)=\E f_a$, and $V_R(k)=\sup_\pi V(\pi)$. In noise-free optimization we also consider policies whose final choice must be an evaluated point, and write $A_R(k)$ for their best value. Thus $A_1(k)=\max_{|S|\le k}\E\max_{x\in S}f(x)$ and $A_R(k)\le V_R(k)$. Since $\cQ$ and $\cA$ are finite, backward induction shows that both suprema are attained. All values are measured from the prior mean, which is zero. Making the evaluations of a round one after the other loses nothing, so for $V_k(k)$ we may assume one evaluation per round.
 
 For $S\subset\cQ$ let $P_S$ be the orthogonal projection in $L^2$ onto $\spn\{Y_q:q\in S\}$. Then $\E[f_a\mid Y_S]=P_Sf_a$ and
 \begin{equation}\label{eq:one}
@@ -50,7 +50,7 @@ V_1(k)\ \ge\ A_1(k)\ \ge\ \frac1{\sqrt{2\pi}}\max_{x,y\in X}\norm{f(x)-f(y)}_2 .
 Call the prior \emph{constant} if $f(x)=f(y)$ almost surely for all $x,y\in X$. Under a constant prior every policy has value $\E f(x)=0$ and the ratios studied below are $0/0$. We exclude this case. For any other prior and $k\ge2$, \eqref{eq:pair} shows that $A_1(k)$ and $V_1(k)$ are positive, and so are $A_r(k)$ and $V_r(k)$ for all $r\ge1$. With noise of a fixed level, $V_1(k)>0$ follows in the same way, see \eqref{eq:two}. Suprema of ratios are always taken over nonconstant priors.
 
 \paragraph{Innovations.}
-For fixed disjoint sets $s_1,\dots,s_t$ let $e_t(s_1,\dots,s_t)$ be the vector obtained from $Y_{s_t}$ by subtracting its projection onto $\spn\{Y_q:q\in s_1\cup\dots\cup s_{t-1}\}$ and orthonormalizing in a fixed order. Fill it up to $k$ coordinates with further standard normal variables, independent of each other, of $U$ and of the problem, which the policy ignores. We may assume that the sets chosen by a policy are disjoint, since repeating an element of $\cQ$ gives nothing. Define $\xi_t=e_t(S_1,\dots,S_t)$.
+For fixed disjoint sets $s_1,\dots,s_t$ let $e_t(s_1,\dots,s_t)$ be the vector obtained from $Y_{s_t}$ by subtracting its projection onto $\spn\{Y_q:q\in s_1\cup\dots\cup s_{t-1}\}$ and orthonormalizing in a fixed order. Fill it up to $k$ coordinates with additional standard normal variables, new ones in each round, independent of each other, of $U$ and of the problem, which the policy ignores. This covers singular covariances, for which some residuals vanish. We may assume that the sets chosen by a policy are disjoint, since repeating an element of $\cQ$ gives nothing. Define $\xi_t=e_t(S_1,\dots,S_t)$.
 
 \begin{lemma}\label{lem:inn}
 For every policy, $\xi_1,\dots,\xi_R$ are independent standard normal vectors in $\R^k$ and are independent of $U$. The observations up to round $t$ are a function of $(U,\xi_1,\dots,\xi_t)$. Moreover, for every $a\in\cA$,
@@ -60,7 +60,7 @@ For every policy, $\xi_1,\dots,\xi_R$ are independent standard normal vectors in
 where the $c_t$ are deterministic functions.
 \end{lemma}
 \begin{proof}
-For fixed sets, $e_t(s_1,\dots,s_t)$ is standard normal and independent of $U$ and of $Y_{s_1},\dots,Y_{s_{t-1}}$. The event $\{S_1=s_1,\dots,S_t=s_t\}$ is determined by $U$ and $Y_{s_1},\dots,Y_{s_{t-1}}$. Hence, conditionally on that event and on the observations of rounds $1,\dots,t-1$, $\xi_t$ is standard normal. There are finitely many events, so $\xi_t$ is standard normal and independent of $(U,\xi_1,\dots,\xi_{t-1})$. Given $s_1,\dots,s_t$, $(Y_{s_1},\dots,Y_{s_t})$ is a function of the innovations. By induction on $t$, $S_1,\dots,S_t$ and the observations are functions of $(U,\xi_1,\dots,\xi_t)$. The formula is the expansion of $P_{s_1\cup\dots\cup s_R}f_a$ in an orthonormal system.
+For fixed sets, $e_t(s_1,\dots,s_t)$ is standard normal and independent of the past, which consists of $U$, $Y_{s_1},\dots,Y_{s_{t-1}}$ and the additional variables of earlier rounds. The event $\{S_1=s_1,\dots,S_t=s_t\}$ is determined by the past. Hence, conditionally on that event and on the past, $\xi_t$ is standard normal. There are finitely many events, so $\xi_t$ is standard normal and independent of $(U,\xi_1,\dots,\xi_{t-1})$. Given $s_1,\dots,s_t$, $(Y_{s_1},\dots,Y_{s_t})$ is a function of the innovations. By induction on $t$, $S_1,\dots,S_t$ and the observations are functions of $(U,\xi_1,\dots,\xi_t)$. The formula is the expansion of $P_{s_1\cup\dots\cup s_R}f_a$ in an orthonormal system.
 \end{proof}
 
 The lemma says that the \emph{design} $s_1,\dots,s_t$ alone fixes how informative round $t$ is about each payoff. The observed values enter only through $\xi_t$, whose law is always the same.
@@ -104,7 +104,7 @@ If $t\in A$, then $\xi_t=\omega_t$. The pair $(U,\omega)$ has the same law as th
 
 Three consequences are immediate.
 
-\begin{corollary}[Batch size]
+\begin{corollary}[Batch size]\label{cor:batch}
 If $b$ divides $k$, some policy that evaluates batches of at most $b$ points in $k/b$ rounds has value at least $V_k(k)/b$.
 \end{corollary}
 \begin{proof}
@@ -167,7 +167,7 @@ The upper bounds are Theorem~\ref{thm:law} and Corollary~\ref{cor:inc}. For the 
 
 With noise of standard deviation $\tau$, multiply $f$ by a large constant $\lambda$. Noise can only lower $V_r$. The value of the $R$-round policy of Lemma~\ref{lem:nested}, divided by $\lambda$, tends to its noise-free value as $\lambda\to\infty$.
 
-For $A_R$ use the prior with $R-1$ levels and $m=\lfloor(k-1)/(R-1)\rfloor$. Learn during $R-1$ rounds and evaluate the chosen point in round $R$, which gives $A_R(k)\ge(1-\delta-o(1))\sqrt{m(R-1)}$. Conversely, let $\mu$ be the posterior mean before the last of $r$ rounds. The value of $\mu$ at the recommended point is at most $V_{r-1}(k)\le(r-1)V_1(k)$ in expectation. The residual $f-\mu$ vanishes at points evaluated earlier, and at the at most $k$ points of the last round it is Gaussian with variances at most $1$, given the past. So $A_r(k)\le(r-1)V_1(k)+\sqrt{2\ln k}=(1+o(1))(r-1)\sqrt{m/(R-1)}$.
+For $A_R$ use the prior with $R-1$ levels and $m=\lfloor(k-1)/(R-1)\rfloor$. Learn during $R-1$ rounds and evaluate the chosen point in round $R$, which gives $A_R(k)\ge(1-\delta-o(1))\sqrt{m(R-1)}$. Conversely, let $\mu$ be the posterior mean before the last of $r$ rounds. The value of $\mu$ at the recommended point is at most $V_{r-1}(k)\le(r-1)V_1(k)$ in expectation. The residual $f-\mu$ vanishes at points evaluated earlier, and at the points of the last round it is Gaussian with variances at most $1$, given the past. These are at most $k$ variables, counting the constant $0$ if there are earlier points. So $A_r(k)\le(r-1)V_1(k)+\sqrt{2\ln k}=(1+o(1))(r-1)\sqrt{m/(R-1)}$.
 \end{proof}
 
 \section{The total value of adaptivity}\label{sec:gap}
@@ -250,7 +250,7 @@ Let $\mathcal G(k,\tau)$ be the supremum of $V_k(k)/V_1(k)$ over nonconstant cen
 \]
 \end{theorem}
 
-As far as this ratio is concerned, $k$ noisy evaluations count as $\kappa$ exact ones. If $\kappa$ is bounded, the best single batch is within a constant factor of the best sequential policy, however large $k$ is. The proof replaces the pathwise Cauchy--Schwarz inequality of Theorem~\ref{thm:gap} by an inequality in the mean, which sees how much signal each innovation carries.
+As far as this ratio is concerned, $k$ noisy evaluations count as $\kappa$ exact ones. If $\kappa$ is bounded, the best single batch is within a constant factor of the best sequential policy, however large $k$ is. The proof of Theorem~\ref{thm:gap} bounded the squares of the innovations. Here we bound instead the martingale that they generate in the space of payoffs, which sees how much signal each innovation carries.
 
 \begin{lemma}[Energy]\label{lem:energy}
 Let a policy have an initial round $0$ followed by rounds $1,\dots,k$ of one evaluation each, with innovations $\zeta_1,\dots,\zeta_k$. Let $\mathcal H$ be a finite-dimensional space of centered Gaussian variables, and let $h(a)\in\mathcal H$ with $\norm{h(a)}_2\le\eps$ for every action $a$. For a fixed design let $u_t\in\mathcal H$ be the projection of the $t$th innovation onto $\mathcal H$, and suppose that $\norm{u_t}_2^2\le\rho$ for every design and every $t\ge1$. Then the total contribution of rounds $1,\dots,k$ to $\E h(a)$ satisfies
@@ -259,17 +259,21 @@ Let a policy have an initial round $0$ followed by rounds $1,\dots,k$ of one eva
 \]
 \end{lemma}
 \begin{proof}
-Let $\cF_t$ be generated by $U$ and the innovations of rounds $0,\dots,t$. The design up to round $t$, and with it $u_t$, is $\cF_{t-1}$-measurable. Regard $h(a)$ as a random element of $\mathcal H$ through the random action $a$, and let $w_t=\E[\zeta_th(a)\mid\cF_{t-1}]\in\mathcal H$. Since $\E[\zeta_t\mid\cF_{t-1}]=0$ and $\E[\zeta_t^2\mid\cF_{t-1}]=1$, the elements $w_t\zeta_t$ are orthogonal in $L^2(\mathcal H)$, and $\E\ip{h(a)}{w_t\zeta_t}=\E\norm{w_t}^2=\E\norm{w_t\zeta_t}^2$. Therefore
+Let $\cF_t$ be generated by $U$ and the innovations of rounds $0,\dots,t$. The design up to round $t$, and with it $u_t$, is $\cF_{t-1}$-measurable. By Lemma~\ref{lem:inn}, $\E[\zeta_t\mid\cF_{t-1}]=0$ and $\E[\zeta_t^2\mid\cF_{t-1}]=1$. So the random elements $u_t\zeta_t$ of $\mathcal H$ are orthogonal in the mean, and $M=\sum_{t\ge1}u_t\zeta_t$ satisfies
 \[
-0\le\E\Bigl\|h(a)-\sum_tw_t\zeta_t\Bigr\|^2=\E\norm{h(a)}^2-\sum_t\E\norm{w_t}^2 ,
+\E\norm M^2=\sum_{t=1}^k\E\norm{u_t}^2\le k\rho .
 \]
-so $\sum_t\E\norm{w_t}^2\le\eps^2$. Finally $\E\ip{h(a)}{u_t}\zeta_t=\E\ip{w_t}{u_t}\le\sqrt\rho\,\E\norm{w_t}$, and the Cauchy--Schwarz inequality gives the claim.
+Whatever the action $a$, $\norm{h(a)}\le\eps$. Therefore
+\[
+\sum_{t=1}^k\E\ip{h(a)}{u_t}\zeta_t=\E\ip{h(a)}M\le\eps\,\E\norm M\le\eps\sqrt{k\rho}.\qedhere
+\]
 \end{proof}
 
 If the $t$th evaluation returns $f(x)+\tau\eta$ with $\eta$ independent of $f$ and of the past, and $v$ is the variance of $f(x)$ given the earlier design, then $\ip h{u_t}$ is the conditional covariance of $h$ and $f(x)$ divided by $\sqrt{v+\tau^2}$. Hence
 \begin{equation}\label{eq:usignal}
 \norm{u_t}_2^2\le\frac v{v+\tau^2}\le\frac1{1+\tau^2}.
 \end{equation}
+If $v+\tau^2=0$, the value was already known, the innovation is one of the additional variables of Section~\ref{sec:model} and $u_t=0$. We then read the fraction $v/(v+\tau^2)$ as $0$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:noise}(a)]
 Fix a nonconstant prior and let $D>0$ be the maximum of $\norm{f(x)-f(y)}_2$, let $\kappa_D=kD^2/(D^2+\tau^2)$ and $B=V_1(k)$. Since $D\le2$, $\kappa_D\le4\kappa$. We prove $V_k(k)\le(3+\sqrt{16\pi(\kappa_D+6)})B$.
@@ -279,13 +283,13 @@ Take two points at distance $D$, evaluate each of them $\lfloor k/2\rfloor\ge k/
 B\ \ge\ \frac{D^2}{\sqrt{2\pi(D^2+6\tau^2/k)}} .
 \end{equation}
 
-Let $\pi$ be a policy with evaluations $Y_t=f(x_t)+\tau\eta_t$, $t\le k$, and final action $a$. Add further independent standard normal variables $\eta_{k+1},\dots,\eta_{2k}$, and let $\bar\eta$ be the average of all $2k$. Fix $x_0\in X$, put $g(x)=f(x)-f(x_0)$, and give the decision maker
+Let $\pi$ be a policy with evaluations $Y_t=f(x_t)+\tau\eta_t$, $t\le k$, and final action $a$. The noise is indexed here by time and not by point. This does not change the law of the problem, and the variables $f(x)+\tau\eta_t$, $x\in X$, $t\le k$, are again finitely many and jointly Gaussian, so Lemma~\ref{lem:inn} applies to them. Add further independent standard normal variables $\eta_{k+1},\dots,\eta_{2k}$, and let $\bar\eta$ be the average of all $2k$. Fix $x_0\in X$, put $g(x)=f(x)-f(x_0)$, and give the decision maker
 \[
 O=f(x_0)+\tau\bar\eta
 \]
-for free before the first evaluation. The policy $\pi$ ignores $O$, so its choices and its value $\E g(a)$ do not change. Only the expansion of that value in innovations changes, and it now starts with the innovation of $O$.
+for free before the first evaluation. This is one more jointly Gaussian variable, observed in an initial round. The policy $\pi$ ignores $O$, so its choices and its value $\E g(a)$ do not change. Only the expansion of that value in innovations changes, and it now starts with the innovation of $O$.
 
-\emph{Contribution of $O$.} Let $P$ be the projection onto the average of $k$ evaluations of $x_0$. For every $x$,
+\emph{Contribution of $O$.} If $\tau=0$ and $f(x_0)=0$, then $O=0$ and it contributes nothing. Otherwise let $P$ be the projection onto the average of $k$ evaluations of $x_0$. For every $x$,
 \[
 \frac{|\E g(x)f(x_0)|}{\sqrt{\E f(x_0)^2+\tau^2/(2k)}}\le\sqrt2\,\norm{Pg(x)}_2\le\sqrt2\,\sqrt{2\pi}\,B ,
 \]
@@ -295,7 +299,7 @@ because $B\ge\E\max\{Pf(x),Pf(x_0)\}=\norm{Pg(x)}_2/\sqrt{2\pi}$. The left side 
 \[
 Z_t=Y_t-O=g(x_t)+N_t,\qquad N_t=\tau(\eta_t-\bar\eta).
 \]
-The vector $(N_t)_{t\le k}$ is independent of $f$ and of $\bar\eta$. Fix a design and $t\le k$, and let $m=2k-t+1\ge k+1$. By symmetry the projection of $N_t$ onto $N_1,\dots,N_{t-1}$ is $-m^{-1}\sum_{s<t}N_s$, and the residual has variance $\nu^2=\tau^2(1-1/m)\ge\tau^2/2$. Let $r$ be the residual of $Z_t$ after projection onto $O,Z_1,\dots,Z_{t-1}$. Split $r=r'+r''$ into its part in the span of $f$ and its part in the span of the noise. Then $\norm{r''}_2^2\ge\nu^2$. By the minimality of $r$,
+The vector $(N_t)_{t\le k}$ is independent of $f$ and of $\bar\eta$. Fix a design and $t\le k$, and let $m=2k-t+1\ge k+1$. By symmetry the projection of $N_t$ onto $N_1,\dots,N_{t-1}$ is $-m^{-1}\sum_{s<t}N_s$, and the residual has variance $\nu^2=\tau^2(1-1/m)\ge\tau^2/2$. Let $r$ be the residual of $Z_t$ after projection onto $O,Z_1,\dots,Z_{t-1}$. If $r=0$, which requires $\tau=0$, then $u_t=0$. Otherwise split $r=r'+r''$ into its part in the span of $f$ and its part in the span of the noise. Then $\norm{r''}_2^2\ge\nu^2$. By the minimality of $r$,
 \[
 \norm{r'}_2^2+\norm{r''}_2^2\le\Bigl\|Z_t+\frac1m\sum_{s<t}Z_s\Bigr\|_2^2=\Bigl\|g(x_t)+\frac1m\sum_{s<t}g(x_s)\Bigr\|_2^2+\nu^2\le4D^2+\nu^2 .
 \]
@@ -338,7 +342,7 @@ It remains to prove that $V_1(k)\le(1+o(1))\sqrt{2\ln\kappa}$. Fix a batch $S$ o
 
 \emph{Coordinate points.} These payoffs are orthonormal. Let $e_a$ be the variance of the posterior mean of the $a$th one. Summing over the innovations of $S$ and using \eqref{eq:usignal}, $\sum_ae_a\le k/(1+\tau^2)=\kappa$. For a centered Gaussian variable $\Xi$ of variance $e\le1$ and $\lambda\ge1$ we have $\E(\Xi-\lambda)_+\le e\,e^{-\lambda^2/2}$. So $\E(M'-\lambda)_+\le\kappa e^{-\lambda^2/2}\le\kappa^{-2\delta}\to0$.
 
-\emph{Points of $N^R$.} An evaluation of $u\in N^R$ returns a function of the $R$ independent observations $\ip{u_\ell}{z_{(u_1,\dots,u_{\ell-1})}}+\tau\eta_\ell$, $\ell\le R$. Reveal these instead. By Jensen's inequality this can only increase $\E(M''-\lambda)_+$. For a word $p$ let $n_p$ be the number of evaluations whose word extends $p$, where the word of $u$ is $(u_1,\dots,u_{R-1})$ and $p$ extends itself. Let $e_p=n_p/(1+\tau^2)$. Then $e_p$ does not increase along a path, and its sum over the words of one length is at most $\kappa$. There are at most $n_p$ observations of $z_p$, so its posterior mean $\hat z_p$ satisfies
+\emph{Points of $N^R$.} An evaluation of $u\in N^R$ returns a function of the $R$ independent observations $\ip{u_\ell}{z_{(u_1,\dots,u_{\ell-1})}}+\tau\eta_\ell$, $\ell\le R$. Reveal these instead. By Jensen's inequality this can only increase $\E(M''-\lambda)_+$. For a word $p$ let $n_p$ be the number of evaluations whose word extends $p$, where the word of $u$ is $(u_1,\dots,u_{R-1})$, the word of $(p,i)$ is $p$, and every word extends itself. Let $e_p=n_p/(1+\tau^2)$. Then $e_p$ does not increase along a path, and its sum over the words of one length is at most $\kappa$. There are at most $n_p$ observations of $z_p$, so its posterior mean $\hat z_p$ satisfies
 \[
 \E\ip w{\hat z_p}^2\le\frac{n_p}{n_p+\tau^2}\le\min\{1,e_p\}\qquad(\norm w=1).
 \]
@@ -360,7 +364,7 @@ Theorem~\ref{thm:law} holds for any jointly Gaussian observations. Theorems~\ref
 For every jointly Gaussian problem $(\cQ,\cA)$, with any noise, $V_R(k)\le\min\{R,\sqrt{2\pi k}\}\,V_1(k)$. There are problems with $V_k(k)=\sqrt{2k/\pi}$ and $V_1(k)\le C$, where $C$ is a universal constant.
 \end{proposition}
 \begin{proof}
-Fix $a_0\in\cA$ and let $u=\max\norm{P_S(f_a-f_{a_0})}_2$ over $a\in\cA$ and $|S|\le k$. For a maximizing pair, $V_1(k)\ge\E\max\{P_Sf_a,P_Sf_{a_0}\}=u/\sqrt{2\pi}$. For any policy, Lemma~\ref{lem:inn} and $\E f_{a_0}=0$ give $V(\pi)=\E(f_a-f_{a_0})\le u\sqrt k$ by the Cauchy--Schwarz inequality.
+Fix $a_0\in\cA$ and let $u=\max\norm{P_S(f_a-f_{a_0})}_2$ over $a\in\cA$ and $|S|\le k$. For a maximizing pair, $V_1(k)\ge\E\max\{P_Sf_a,P_Sf_{a_0}\}=u/\sqrt{2\pi}$. For any policy, written with one evaluation per round, Lemma~\ref{lem:inn} and $\E f_{a_0}=0$ give $V(\pi)=\E(f_a-f_{a_0})\le u\sqrt k$ by the Cauchy--Schwarz inequality.
 
 For the example, let $z_p$ be independent standard normal variables indexed by the words $p$ of length less than $k$ over $\{-1,1\}$. Let $\cQ$ be the set of these words with $Y_p=z_p$, let $\cA=\{-1,1\}^k$, and let $f_s=k^{-1/2}\sum_{\ell=1}^ks_\ell z_{(s_1,\dots,s_{\ell-1})}$. Observing $z_{(s_1,\dots,s_{\ell-1})}$ and choosing $s_\ell$ equal to its sign gives $k^{-1/2}\cdot k\,\E|z|=\sqrt{2k/\pi}$, and no policy can do better, since one evaluation is worth at most $k^{-1/2}\E|z|$.
 
@@ -443,7 +447,15 @@ Covariance&length&rule&$\kappa=16$&$12.8$&$8$&$3.2$&$0.9$\\\midrule
 \end{table}
 
 \paragraph{Formal verification.}
-The probabilistic core of Theorem~\ref{thm:law} is checked in Lean~4 with Mathlib, for an arbitrary probability law of the innovations: identity \eqref{eq:id} for every $A$, and the existence of a set $A$ of size $r$ that keeps the fraction $r/R$. The policies are deterministic there; private randomness is covered by conditioning on $U$. The development has no \texttt{sorry} and uses only the standard axioms. The Gaussian input, Lemma~\ref{lem:inn}, and the results of Sections~\ref{sec:sharp}--\ref{sec:limits} are not formalized. The inequalities for the innovations in the proof of Theorem~\ref{thm:noise} were also checked numerically on random designs.
+Parts of the proofs are checked in Lean~4 with Mathlib. The development has no \texttt{sorry} and uses only the standard axioms. It covers:
+\begin{itemize}
+\item for Theorem~\ref{thm:law}, identity \eqref{eq:id} for every $A$ and an arbitrary law of independent innovations, the existence of a set $A$ of size $r$ that keeps the fraction $r/R$, and the corresponding statements for Corollaries~\ref{cor:batch} and~\ref{cor:inc}, the latter given that the last contribution is nonnegative;
+\item for Lemma~\ref{lem:inn}, the step from fixed to adaptive designs: if for every fixed design the innovation has a given law and is independent of the past, the same holds for the design chosen by the policy;
+\item Lemma~\ref{lem:sep}, the second inequality, for standard normal variables;
+\item Lemma~\ref{lem:energy}, for innovations with conditional mean $0$ and conditional second moment $1$;
+\item the arithmetic of the constants in the proof of Theorem~\ref{thm:noise}(a).
+\end{itemize}
+The policies are deterministic in the first item; private randomness is covered by conditioning on $U$. Not formalized are the Gaussian input for fixed designs, the step from these pieces to the statements about $V_R(k)$ and $A_R(k)$, Theorems~\ref{thm:sharp}, \ref{thm:gap} and~\ref{thm:noise}, and Section~\ref{sec:limits}. For problems with at most seven observations and three evaluations we also computed the optimal values over all policies on a grid and compared them with Theorem~\ref{thm:law}, Corollary~\ref{cor:inc}, Theorem~\ref{thm:noise}(a) and Proposition~\ref{prop:sqrt}.
 
 \section{Discussion}
 

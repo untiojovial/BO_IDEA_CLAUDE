@@ -41,7 +41,7 @@ def gap_upper(k):
 def nested_one_round(m, R, k):
     """Upper bound on V_1(k) for the nested-spheres prior with R levels of dimension m."""
     L = np.sqrt(2 * np.log(k))
-    return L + 1 / L + (np.sqrt(m) + np.sqrt(2 * np.log(k * R))) / np.sqrt(R)
+    return L + 1 / L + (np.sqrt(m) + np.sqrt(2 * (np.log(k) + np.log(R)))) / np.sqrt(R)
 
 
 def nested_full(m, R):
